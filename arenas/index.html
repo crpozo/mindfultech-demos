@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo facturas Panadería Arenas</title>
+<meta name="claude:search" content="Demo de MindfulTech para Panadería Arenas. Un agente de IA toma las facturas de proveedores, electrónicas o en papel, entra a una pantalla de ERP simulada y las registra campo por campo en inventario o gasto, con un cursor que se mueve y escribe solo. Usa datos de ejemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a la izquierda la factura que llegó, a la derecha la pantalla del ERP donde el agente trabaja solo. Blanco, tinta casi negra y verde MindfulTech. */
+:root{--bg:#ffffff;--panel:#f5f7f6;--ink:#141716;--muted:#5d6966;--line:#dfe5e3;--accent:#1f8a7a;--accent-soft:#dff1ed;--ok:#1d7a4f;--ok-soft:#e1f3e9;--warn:#a25f00;--warn-soft:#fbeed3;--bad:#b3362b;--bad-soft:#fbe3e0;--paper:#fbf8ef;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101413;--panel:#181e1c;--ink:#edf2f0;--muted:#9aa8a4;--line:#2a3330;--accent:#81c5b9;--accent-soft:#1d3531;--ok:#7fd3a4;--ok-soft:#183326;--warn:#f0bb5c;--warn-soft:#3a2d12;--bad:#f09488;--bad-soft:#3d1d19;--paper:#24221b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101413;--panel:#181e1c;--ink:#edf2f0;--muted:#9aa8a4;--line:#2a3330;--accent:#81c5b9;--accent-soft:#1d3531;--ok:#7fd3a4;--ok-soft:#183326;--warn:#f0bb5c;--warn-soft:#3a2d12;--bad:#f09488;--bad-soft:#3d1d19;--paper:#24221b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 48px}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.top img{height:38px;width:auto;display:block}
+.top img.logo-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top img.logo-light{display:none}:root:not([data-theme="light"]) .top img.logo-dark{display:block}}
+:root[data-theme="dark"] .top img.logo-light{display:none}:root[data-theme="dark"] .top img.logo-dark{display:block}
+.sample{border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+h1{font-size:30px;font-weight:500;line-height:1.15;margin:22px 0 20px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:66ch;margin:0 0 18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+[hidden]{display:none!important}
+@media (max-width:760px){h1{font-size:24px}}
+</style>
+<header class="top">
+  <img class="logo-light" src="logo-light.png" alt="MindfulTech">
+  <img class="logo-dark" src="logo-dark.png" alt="MindfulTech">
+  <span class="label sample">Demo</span>
+</header>
+<h1>El agente ingresa las facturas <span>en el ERP</span></h1>
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:9px 16px;font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.pill.run{background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.inbox{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.inbox li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.inbox li:last-child{border-bottom:0}
+.inbox li[aria-current="true"]{background:var(--panel);border-left-color:var(--accent)}
+.inbox b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inbox small{color:var(--muted)}
+.inbox div{min-width:0}
+/* La factura que llegó */
+.doc{position:relative;border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--bg);font-size:13px;overflow:hidden}
+.doc.paper{background:var(--paper);transform:rotate(-1.2deg);box-shadow:0 6px 18px rgba(0,0,0,.12);margin:8px 6px}
+.doc h3{margin:0;font-size:16px;font-weight:600}
+.doc .k{color:var(--muted);overflow-wrap:anywhere}
+.doc table{width:100%;border-collapse:collapse;margin-top:10px}
+.doc td{padding:4px 0;border-top:1px solid var(--line)}
+.doc td.r{text-align:right}
+.doc .tot td{font-weight:600}
+.doc.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(to bottom,transparent,var(--accent-soft));border-bottom:2px solid var(--accent);animation:scan .8s linear}
+@keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(320px)}}
+.src{margin:0 0 8px}
+</style>
+<section class="view" id="v-facturas">
+  <div class="stage">
+    <div>
+      <div class="doc" id="doc"></div>
+      <div class="bar" style="margin-top:18px"><span class="label" id="count"></span></div>
+      <ul class="inbox" id="inbox"></ul>
+    </div>
+
+<style>
+.erp{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.chrome{display:flex;align-items:center;gap:8px;background:var(--panel);border-bottom:1px solid var(--line);padding:9px 12px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.chrome span{margin-left:8px}
+.agent{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:46px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.agent.on .dot{background:var(--accent);animation:blink 1s infinite}
+.agent.ask{background:var(--warn-soft)}
+.agent.ask .dot{background:var(--warn)}
+@keyframes blink{50%{opacity:.3}}
+.agent p{margin:0;flex:1;min-width:200px}
+.form{padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.f{display:grid;gap:3px;min-width:0}
+.f.w2{grid-column:span 2}.f.w4{grid-column:1/-1}
+.f input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 6px;font-size:13.5px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.f input.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.f input.amber{border-color:var(--warn);background:var(--warn-soft)}
+.lines{grid-column:1/-1;overflow-x:auto}
+table.g{border-collapse:collapse;width:100%;font-size:13.5px}
+table.g th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.g td{padding:7px 8px;border-bottom:1px solid var(--line);height:34px}
+table.g .r{text-align:right}
+table.g tr.on td{background:var(--accent-soft)}
+.save{grid-column:1/-1;display:flex;justify-content:flex-end}
+.save .btn.on{box-shadow:0 0 0 4px var(--accent-soft);background:var(--accent)}
+.saved{border-top:1px solid var(--line);padding:12px 14px 14px;overflow-x:auto}
+.saved p{margin:0 0 6px}
+.empty{color:var(--muted)}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;transition:transform .42s cubic-bezier(.3,.7,.2,1);z-index:5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.cursor svg{display:block;width:22px;height:22px}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+    <div class="erp" id="erp">
+      <div class="chrome"><i></i><i></i><i></i><span class="label">ERP</span></div>
+      <div class="agent" id="agent"><span class="dot"></span><p id="say">Hay 6 facturas por ingresar.</p>
+        <span class="acts" id="choice" hidden><button class="btn" data-act="part">Registrar lo recibido</button><button class="btn ghost" data-act="hold">Esperar nota de crédito</button></span>
+        <span class="acts" id="ctl"><button class="btn ghost" id="reset">Reiniciar</button><button class="btn" id="run">Iniciar</button></span>
+      </div>
+      <div class="form">
+        <label class="f w2"><span class="label">Proveedor</span><input id="e-prov" readonly></label>
+        <label class="f"><span class="label">N.º de factura</span><input id="e-num" readonly></label>
+        <label class="f"><span class="label">Destino</span><input id="e-dest" readonly></label>
+        <div class="lines"><table class="g"><thead><tr><th>Producto</th><th class="r">Cantidad</th><th class="r">Valor</th></tr></thead><tbody id="e-lines"></tbody></table></div>
+        <label class="f w2"><span class="label">Recibido en bodega</span><input id="e-recv" readonly></label>
+        <label class="f w2"><span class="label">Total</span><input id="e-total" readonly></label>
+        <div class="save"><button class="btn" id="e-save" tabindex="-1" disabled>Guardar factura</button></div>
+      </div>
+      <div class="cursor" id="cur" hidden><svg viewBox="0 0 22 22"><path d="M3 2l15 8-6.5 1.6L9 18z" fill="#141716" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const qty=n=>n.toLocaleString("en-US");
+const clave=s=>{let x=s*7919+13,o="";for(let i=0;i<49;i++){x=(x*1103515245+12345)%2147483648;o+=x%10}return o};
+
+// Facturas de ejemplo. r = cantidad que confirmó bodega.
+const F=[
+ {id:1,prov:"Harinas Andinas del Sur",ruc:"1799900001001",num:"001-002-000048211",fecha:"14/12/2026",papel:false,dest:"Inventario",cta:"1.1.03.01 Materia prima",iva:0,items:[{p:"Harina de trigo panadera",u:"qq",c:120,pu:38.5,r:120}]},
+ {id:2,prov:"Azucarera La Ribera",ruc:"0999900002001",num:"002-001-000112904",fecha:"14/12/2026",papel:false,dest:"Inventario",cta:"1.1.03.01 Materia prima",iva:0,items:[{p:"Azúcar blanca",u:"sacos",c:60,pu:36,r:60}]},
+ {id:3,prov:"Avícola San Rafael",ruc:"1799900004001",num:"001-001-000009356",fecha:"15/12/2026",papel:false,dest:"Inventario",cta:"1.1.03.01 Materia prima",iva:0,items:[{p:"Huevos",u:"cubetas",c:150,pu:3.6,r:138}]},
+ {id:4,prov:"Empaques Sierra Norte",ruc:"1799900005001",num:"003-001-000031780",fecha:"16/12/2026",papel:false,dest:"Inventario",cta:"1.1.03.04 Empaques",iva:.15,items:[{p:"Fundas de papel kraft",u:"u",c:10000,pu:.035,r:10000},{p:"Cajas para pastel",u:"u",c:500,pu:.62,r:500}]},
+ {id:5,prov:"Servitec Hornos",ruc:"1799900006001",num:"001-001-000002148",fecha:"16/12/2026",papel:false,dest:"Gasto",cta:"5.2.01.07 Mantenimiento",iva:.15,items:[{p:"Mantenimiento de horno rotativo",u:"servicio",c:1,pu:280}]},
+ {id:6,prov:"Ferretería El Tornillo",ruc:"1799900009001",num:"001-001-000015532",fecha:"18/12/2026",papel:true,dest:"Gasto",cta:"5.2.01.09 Suministros",iva:.15,items:[{p:"Focos LED y cinta aislante",u:"lote",c:1,pu:48}]}
+];
+F.forEach(f=>{f.sub=f.items.reduce((s,i)=>s+i.c*i.pu,0);f.ivaV=+(f.sub*f.iva).toFixed(2);f.total=f.sub+f.ivaV;f.diff=f.dest==="Inventario"&&f.items.some(i=>i.r!==i.c)});
+const LBL={pend:["Por ingresar",""],run:["Ingresando","run"],ok:["Registrada","ok"],ask:["Necesita decisión","warn"],hold:["En espera","warn"]};
+let S={},cur=1,busy=false,asiento=480,saved=[];
+
+function drawInbox(){
+  $("inbox").innerHTML=F.map(f=>`<li aria-current="${f.id===cur}"><div><b>${f.prov}</b><small class="num">${money(f.total)}</small></div><span class="pill ${LBL[S[f.id]][1]}">${LBL[S[f.id]][0]}</span></li>`).join("");
+  $("count").textContent=Object.values(S).filter(s=>s==="ok").length+" de "+F.length+" facturas registradas";
+}
+function drawDoc(){
+  const f=F[cur-1];
+  $("doc").className="doc"+(f.papel?" paper":"");
+  $("doc").innerHTML=`<span class="pill">${f.papel?"Foto de factura en papel":"Factura electrónica"}</span><h3 style="margin-top:8px">${f.prov}</h3><div class="k num">Factura ${f.num}</div>
+   <table>${f.items.map(i=>`<tr><td>${qty(i.c)} ${i.u} · ${i.p}</td><td class="r num">${money(i.c*i.pu)}</td></tr>`).join("")}
+   ${f.ivaV?`<tr><td>IVA 15 %</td><td class="r num">${money(f.ivaV)}</td></tr>`:""}<tr class="tot"><td>Total</td><td class="r num">${money(f.total)}</td></tr></table>`;
+}
+const FIELDS=["e-prov","e-num","e-dest","e-recv","e-total"];
+function clearForm(){FIELDS.forEach(i=>{$(i).value="";$(i).className=""});$("e-lines").innerHTML=`<tr><td colspan="3">&nbsp;</td></tr>`;$("e-save").className="btn"}
+const say=(t,mode)=>{$("say").textContent=t;$("agent").className="agent"+(mode?" "+mode:"")};
+
+// El cursor del agente: se mueve hasta un elemento de la ventana y escribe en él.
+async function go(win,c,el){const a=win.getBoundingClientRect(),b=el.getBoundingClientRect();c.hidden=false;
+  c.style.transform=`translate(${b.left-a.left+Math.min(b.width*.6,140)}px,${b.top-a.top+b.height*.55}px)`;await sleep(430)}
+async function type(el,text){el.classList.add("on");const step=Math.max(1,Math.ceil(text.length/10));
+  for(let i=step;i<text.length+step;i+=step){if("value" in el)el.value=text.slice(0,i);else el.textContent=text.slice(0,i);await sleep(26)}
+  el.classList.remove("on")}
+async function fill(id,text){await go($("erp"),$("cur"),$(id));await type($(id),text)}
+
+async function enter(f){
+  cur=f.id;S[f.id]="run";drawInbox();drawDoc();clearForm();
+  say("Leyendo la factura","on");
+  $("doc").classList.add("scan");await sleep(850);$("doc").classList.remove("scan");
+  say("Ingresando la factura en el ERP","on");
+  await fill("e-prov",f.prov);await fill("e-num",f.num);await fill("e-dest",f.dest);
+  $("e-lines").innerHTML="";
+  for(const i of f.items){const tr=document.createElement("tr");tr.className="on";tr.innerHTML=`<td></td><td class="r num"></td><td class="r num"></td>`;$("e-lines").append(tr);
+    await go($("erp"),$("cur"),tr.cells[0]);await type(tr.cells[0],i.p);tr.cells[1].textContent=qty(i.c)+" "+i.u;tr.cells[2].textContent=money(i.c*i.pu);await sleep(180);tr.className=""}
+  if(f.dest!=="Gasto")say("Comparando con lo que recibió bodega","on");
+  const it=f.items[0];
+  await fill("e-recv",f.dest==="Gasto"?"No aplica":f.diff?`Recibido ${qty(it.r)} de ${qty(it.c)} ${it.u}`:"Recibido completo");
+  let sub=f.sub,note="";
+  if(f.diff){
+    $("e-recv").classList.add("amber");S[f.id]="ask";drawInbox();$("cur").hidden=true;
+    say(`Faltan ${qty(it.c-it.r)} ${it.u} por ${money((it.c-it.r)*it.pu)}. ¿Qué hago con esta factura?`,"ask");
+    $("ctl").hidden=true;$("choice").hidden=false;
+    const act=await new Promise(r=>$("choice").onclick=e=>{if(e.target.dataset.act)r(e.target.dataset.act)});
+    $("choice").hidden=true;$("ctl").hidden=false;
+    if(act==="hold"){S[f.id]="hold";drawInbox();say("Factura en espera. Sigo con la siguiente","on");await sleep(900);return}
+    S[f.id]="run";drawInbox();say("Registrando solo lo recibido","on");
+    const tr=$("e-lines").rows[0];await go($("erp"),$("cur"),tr.cells[1]);tr.cells[1].textContent=qty(it.r)+" "+it.u;sub=it.r*it.pu;tr.cells[2].textContent=money(sub);
+    $("e-recv").classList.remove("amber");$("e-recv").value=`Nota de crédito pendiente por ${money(f.sub-sub)}`;await sleep(300);
+  }
+  await fill("e-total",money(f.total));
+  say("Guardando","on");
+  $("e-save").disabled=false;await go($("erp"),$("cur"),$("e-save"));$("e-save").classList.add("on");await sleep(380);$("e-save").classList.remove("on");$("e-save").disabled=true;
+  S[f.id]="ok";drawInbox();await sleep(450);
+}
+async function runAll(){
+  if(busy)return;busy=true;$("run").disabled=$("reset").disabled=true;
+  for(const f of F)if(S[f.id]==="pend")await enter(f);
+  $("cur").hidden=true;busy=false;$("reset").disabled=false;
+  const ok=Object.values(S).filter(s=>s==="ok").length;
+  say(`Listo. ${ok} de ${F.length} facturas registradas sin digitar.`);
+}
+function fresh(){F.forEach(f=>S[f.id]="pend");cur=1;asiento=480;saved=[];$("run").disabled=false;$("cur").hidden=true;
+  clearForm();drawInbox();drawDoc();say("Hay 6 facturas por ingresar.")}
+$("run").onclick=runAll;$("reset").onclick=()=>{if(!busy)fresh()};
+
+fresh();
+</script>
+</body>
+</html>
