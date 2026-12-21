@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo facturas Panadería Arenas</title>
-<meta name="claude:search" content="Demo de MindfulTech para Panadería Arenas. Un agente de IA busca las facturas recibidas en un sistema de facturación electrónica simulado, abre y lee cada una, y luego la ingresa campo por campo en una pantalla de ERP simulada, con un cursor que se mueve y escribe solo. Usa datos de ejemplo.">
+<meta name="claude:search" content="Demo de MindfulTech para Panadería Arenas. Un agente de IA entra a un sistema de facturación electrónica simulado, busca las facturas recibidas, abre y lee cada una, y luego la ingresa campo por campo en una pantalla de ERP simulada, con un cursor que se mueve y escribe solo. Usa datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .chrome b{margin-left:8px;font-weight:500}
 .body{padding:14px;display:grid;gap:12px}
+.eg{margin-left:auto;color:var(--muted);font-size:13px}
+.login{max-width:320px;margin:28px auto;width:100%}
+.login .btn.on,.nav span.on{box-shadow:0 0 0 4px var(--accent-soft)}
+.login .btn.on{background:var(--accent)}
+.nav{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.nav span{padding:8px 12px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.nav span.sel{color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
 input{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
 input.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 input.amber{border-color:var(--warn);background:var(--warn-soft)}
@@ -102,9 +109,14 @@ table.g tr.on td{background:var(--accent-soft)}
 </style>
 <div class="stage" id="stage">
   <section class="win" id="w1">
-    <div class="chrome"><i></i><i></i><i></i><b>Facturación electrónica</b></div>
-    <div class="body">
-      <input id="q" readonly placeholder="Buscar" aria-label="Buscar facturas">
+    <div class="chrome"><i></i><i></i><i></i><b>Facturación electrónica</b><span class="eg">por ejemplo, Contífico</span></div>
+    <div class="body login" id="login">
+      <label class="f"><span class="label">Usuario</span><input id="l-user" readonly></label>
+      <label class="f"><span class="label">Clave</span><input id="l-pass" readonly></label>
+      <button class="btn" id="l-go" tabindex="-1" disabled>Ingresar</button>
+    </div>
+    <div class="body" id="app" hidden>
+      <div class="nav"><span>Inicio</span><span id="n-rec">Facturas recibidas</span><span>Facturas emitidas</span></div>
       <ul class="list" id="list"></ul>
       <div class="doc" id="doc" hidden></div>
     </div>
@@ -149,7 +161,7 @@ const LBL={pend:["Nueva",""],run:["Leyendo","run"],ok:["En el ERP","ok"],ask:["D
 let S={},cur=0,found=false,busy=false;
 
 function drawList(){
-  $("list").innerHTML=!found?`<li class="empty">Sin resultados</li>`:F.map(f=>`<li data-id="${f.id}" class="${f.id===cur?"cur":""}"><b>${f.prov}</b><span class="num">${money(f.total)}</span><span class="pill ${LBL[S[f.id]][1]}">${LBL[S[f.id]][0]}</span></li>`).join("");
+  $("list").innerHTML=!found?`<li class="empty">&nbsp;</li>`:F.map(f=>`<li data-id="${f.id}" class="${f.id===cur?"cur":""}"><b>${f.prov}</b><span class="num">${money(f.total)}</span><span class="pill ${LBL[S[f.id]][1]}">${LBL[S[f.id]][0]}</span></li>`).join("");
 }
 function drawDoc(){
   const f=F[cur-1];$("doc").hidden=!f;if(!f)return;
@@ -171,8 +183,13 @@ async function type(el,text){el.classList.add("on");const step=Math.max(1,Math.c
 async function fill(id,text){await go($(id));await type($(id),text)}
 
 async function search(){
-  focusWin(1);say("Buscando las facturas recibidas","on");
-  await fill("q","Facturas recibidas de hoy");await sleep(350);found=true;drawList();await sleep(600);
+  // Entra al sistema de facturación y abre las facturas recibidas
+  focusWin(1);say("Entrando al sistema de facturación","on");
+  await fill("l-user","agente@arenas");await fill("l-pass","••••••••••");
+  $("l-go").disabled=false;await go($("l-go"));$("l-go").classList.add("on");await sleep(450);
+  $("login").hidden=true;$("app").hidden=false;await sleep(500);
+  say("Buscando las facturas recibidas","on");
+  await go($("n-rec"));$("n-rec").classList.add("on");await sleep(350);$("n-rec").className="sel";found=true;drawList();await sleep(700);
 }
 async function enter(f){
   // 1. Abre y lee la factura en el sistema de facturación
@@ -211,7 +228,7 @@ async function runAll(){
   const ok=Object.values(S).filter(s=>s==="ok").length;
   say(`Listo. ${ok} de ${F.length} facturas en el ERP sin digitar`);
 }
-function fresh(){F.forEach(f=>S[f.id]="pend");cur=0;found=false;$("q").value="";$("run").disabled=false;$("cur").hidden=true;focusWin(0);
+function fresh(){F.forEach(f=>S[f.id]="pend");cur=0;found=false;$("l-user").value=$("l-pass").value="";$("l-go").disabled=true;$("l-go").className="btn";$("n-rec").className="";$("login").hidden=false;$("app").hidden=true;$("run").disabled=false;$("cur").hidden=true;focusWin(0);
   clearForm();drawList();drawDoc();say("Agente listo")}
 $("run").onclick=runAll;$("reset").onclick=()=>{if(!busy)fresh()};
 fresh();
