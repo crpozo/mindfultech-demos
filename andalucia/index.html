@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo agente conversacional · MindfulTech para Cooperativa Andalucía</title>
+<meta name="claude:search" content="Demo de MindfulTech de un agente conversacional con pagos para una cooperativa de ahorro y crédito. Maqueta de sitio con un chat emergente donde se paga una cuota, una tarjeta o un servicio de forma simulada, y una pestaña Back Office que muestra al agente entrando a cada sistema. Prototipo de asistente virtual bancario, chatbot de pagos.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/index.css">
+<style>
+:root{--ink:#141414;--muted:#6b6f76;--line:#e7e8ea;--bg:#fff;--soft:#f6f7f7;--green:#3f9d8e;--green-soft:#e6f4f1;--green-ink:#1f6f63;--brand:#14407a;--brand-2:#1d5aa8;--brand-soft:#eaf0f8;--warn:#b4690e;--warn-soft:#fdf3e3;
+--sans:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.banner{background:var(--ink);color:#fff;padding:7px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+.banner b{color:#9fe0d3;font-weight:500}.banner .d{opacity:.8;font-size:12.5px;flex:1;min-width:200px}
+.tabs{display:flex;gap:4px;background:#2a2a2a;padding:3px;border-radius:10px}
+.tabs button{background:transparent;border:0;color:#cfd2d6;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:8px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.tabs button.act{background:#fff;color:var(--ink)}
+#badge{background:var(--green);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px;text-align:center}
+#bo{display:none}body.bo #bo{display:block}body.bo #site{display:none}
+/* sitio (maqueta) */
+.nav{display:flex;align-items:center;gap:26px;padding:16px 40px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:block}
+.logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.nav a{color:var(--ink);text-decoration:none;font-size:14.5px}.nav .sp{flex:1}
+.nav .btn{background:var(--brand);color:#fff;border-radius:999px;padding:8px 16px}
+.hero{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;padding:64px 40px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-weight:500;font-size:46px;line-height:1.05;margin:10px 0 14px;letter-spacing:-.015em}
+.hero p{font-size:17px;opacity:.9;max-width:46ch;margin:0 0 24px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero button{font:inherit;border-radius:999px;padding:12px 20px;cursor:pointer;border:1px solid #fff}
+.hero .p{background:#fff;color:var(--brand)}.hero .s{background:transparent;color:#fff}
+.hcard{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px;backdrop-filter:blur(4px)}
+.hcard .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:14.5px}.hcard .r:last-child{border:0}
+.sec{padding:44px 40px}.sec h2{font-weight:500;font-size:28px;margin:6px 0 20px}
+#prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+#prods article{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:.2s}
+#prods article:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,64,122,.1)}
+#prods .mono{color:var(--green)}#prods h3{margin:0;font-weight:500;font-size:18px}#prods p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.pk{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.pk b{font-weight:500;font-size:12px;background:var(--soft);border-radius:999px;padding:3px 9px}
+#prods button{font:inherit;background:var(--brand-soft);color:var(--brand);border:0;border-radius:10px;padding:9px;cursor:pointer}#prods button:hover{background:var(--brand);color:#fff}
+.sfoot{padding:26px 40px 120px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+#real[hidden]{display:none}
+#real{width:100%;height:calc(100vh - 46px);border:0;display:block;background:#fff}
+#sw{position:fixed;left:16px;bottom:16px;z-index:35;font:inherit;font-size:12.5px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;opacity:.85}
+body.bo #sw{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tiles button{font:inherit;text-align:left;background:var(--brand-soft);border:1px solid transparent;border-radius:16px;padding:18px;cursor:pointer;transition:.2s}.tiles button:hover{border-color:var(--brand);transform:translateY(-2px)}
+.tiles b{display:block;font-weight:500;font-size:17px;color:var(--brand)}.tiles span{font-size:13.5px;color:var(--muted)}
+/* pop-up */
+#launch{position:fixed;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;border:0;background:var(--brand);color:#fff;cursor:pointer;z-index:40;box-shadow:0 10px 30px rgba(20,64,122,.4);display:grid;place-items:center}
+#launch::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);animation:pulse 2s infinite}
+#teaser{position:fixed;right:98px;bottom:30px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 16px;box-shadow:0 12px 36px rgba(20,20,20,.14);cursor:pointer;max-width:270px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+#teaser b{font-weight:500;display:block}#teaser span{font-size:13px;color:var(--muted)}
+.chat{position:fixed;right:24px;bottom:24px;width:400px;max-width:calc(100vw - 20px);height:min(640px,calc(100vh - 80px));z-index:50;background:#fff;border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(20,20,20,.25);transform-origin:bottom right}
+body.open .chat{display:flex;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}body.open #launch,body.open #teaser{display:none}
+.chead{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px}
+.ava{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:600;position:relative}
+.ava::after{content:"";position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:50%;background:#4ade80;border:2px solid #fff}
+.chead .t{flex:1;line-height:1.2}.chead .t small{display:block;opacity:.8;font-size:12px}
+.chead button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;padding:6px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;animation:in .25s ease;white-space:pre-line}
+.m.b{background:var(--soft);border-top-left-radius:4px;align-self:flex-start}.m.u{background:var(--brand);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.card{align-self:flex-start;width:94%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;animation:in .25s ease;background:#fff}
+.card h4{margin:0 0 2px;font-weight:600;font-size:15.5px}.card p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 4px}.kv div{background:var(--soft);border-radius:10px;padding:8px}.kv span{display:block;font-size:11px;color:var(--muted)}.kv b{font-weight:600;font-size:14px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}.card.ok{border-color:var(--green);background:var(--green-soft)}.card.ok .kv div{background:#fff}
+.card .fine{font-size:11.5px;color:var(--muted);margin-top:8px}.big{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;animation:in .25s ease}
+.chips button{background:#fff;border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}.chips button:hover{background:var(--brand);color:#fff}
+.typing{align-self:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a5a9b0;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+input{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;outline:none;min-width:0}input:focus{border-color:var(--brand)}
+form button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 16px;font:inherit;cursor:pointer}
+/* back office */
+#bo{background:var(--soft);min-height:100vh;padding:26px 32px 120px}
+#bo h2{font-weight:500;font-size:26px;margin:4px 0 4px}#bo .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--green-ink)}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:bl 1.2s infinite}
+#now{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-size:17px;max-width:1320px;margin-bottom:18px;min-height:52px;display:flex;align-items:center;gap:10px}
+#now b{color:#9fe0d3;font-weight:500;white-space:nowrap}
+#stage{position:relative;display:grid;grid-template-columns:300px repeat(3,1fr);gap:18px;max-width:1320px;align-items:start}
+#conv{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;height:440px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:88%;padding:8px 11px;border-radius:13px;font-size:13.5px;animation:in .3s ease}.cm.s{align-self:flex-end;background:var(--brand);color:#fff;border-top-right-radius:4px}.cm.a{align-self:flex-start;background:var(--soft);border-top-left-radius:4px}
+#ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}#cases{display:flex;gap:6px;flex-wrap:wrap}
+#ctl button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer}#ctl button.act{background:var(--ink);color:#fff;border-color:var(--ink)}#pp{margin-left:auto}
+body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
+.cat h3{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--muted);margin:0 0 10px}
+.scr{background:#fff;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;transition:.3s;opacity:.75}
+.scr .bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:500}
+.scr .bar i{width:8px;height:8px;border-radius:50%;background:#d5d8dc}.scr .bar span{margin-left:8px;flex:1}
+.scr .bar em{font-style:normal;color:#fff;background:var(--green);border-radius:50%;width:20px;height:20px;display:none;place-items:center;font-size:12px}
+.scr .bd{display:flex;gap:12px;align-items:center;padding:14px 14px 6px}
+.scr .ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--muted);flex:none;transition:.3s}
+.sk{flex:1;display:grid;gap:7px}.sk u{display:block;height:8px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.sk u::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left}
+.sk u:nth-child(2){width:80%}.sk u:nth-child(3){width:55%}
+.scr .st{margin:0;padding:6px 14px 14px;font-size:13px;color:var(--muted);min-height:50px}
+.scr.on{border-color:var(--green);opacity:1;transform:scale(1.03);box-shadow:0 14px 40px rgba(63,157,142,.25)}
+.scr.on .ic{background:var(--green);color:#fff}.scr.on .st{color:var(--ink)}
+.scr.on .sk u::after{animation:fill .5s ease forwards}.scr.on .sk u:nth-child(2)::after{animation-delay:.35s}.scr.on .sk u:nth-child(3)::after{animation-delay:.7s}
+.scr.done{opacity:1}.scr.done .bar em{display:grid}.scr.done .sk u::after{transform:scaleX(1);opacity:.35}
+#bot{position:absolute;left:0;top:0;z-index:5;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(20,64,122,.45);transition:transform .7s cubic-bezier(.5,0,.2,1);border:3px solid #fff}
+#bot.go{animation:bob .5s ease infinite alternate}
+.bnote{font-size:12px;color:var(--muted);margin-top:10px}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes bob{to{box-shadow:0 8px 24px rgba(20,64,122,.45),0 0 0 8px rgba(20,64,122,.15)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (max-width:900px){.nav{padding:12px 16px;gap:12px}.nav a:not(.btn){display:none}.hero{grid-template-columns:1fr;padding:36px 18px}.hero h1{font-size:32px}.sec,.sfoot{padding-left:18px;padding-right:18px}
+ #bo{padding:18px 12px 120px}#stage{grid-template-columns:1fr}#conv{height:220px}#bot{display:none}
+ .chat{right:8px;bottom:8px;height:calc(100vh - 70px)}#teaser{right:20px;bottom:98px;border-radius:16px 16px 4px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">
+  <span class="mono"><b>Demo</b> · MindfulTech AI Software Lab</span>
+  <span class="d">Maqueta de demostración para Cooperativa Andalucía. No es el sitio oficial. Todo es simulado y no se guarda ningún dato.</span>
+  <div class="tabs"><button data-tab="site" class="act">Sitio web</button><button data-tab="bo">Back Office </button></div>
+</div>
+
+<main id="site">
+  <div id="mock">
+  <div class="nav">
+    <div class="logo"><i></i><div>Cooperativa Andalucía<small>Maqueta de demostración</small></div></div>
+    <span class="sp"></span>
+    <a href="#prods">Cuentas</a><a href="#prods">Inversiones</a><a href="#prods">Créditos</a><a href="#prods">Tarjetas</a><a href="#prods">Servicios</a>
+    <a href="#prods" class="btn">Banca en línea</a>
+  </div>
+  <section class="hero">
+    <div>
+      <span class="mono" style="opacity:.8">Créditos e inversiones</span>
+      <h1>Paga y contrata en una conversación.</h1>
+      <p>Paga tu cuota, tu tarjeta o tus servicios, y abre tu inversión con nuestro asistente, sin salir de esta página.</p>
+      <div class="cta"><button class="p" data-go="cuota">Pagar mi cuota</button><button class="s" data-go="tarjeta">Pagar mi tarjeta</button><button class="s" data-go="servicio">Pagar un servicio</button><button class="s" data-go="dpf">Invertir a plazo fijo</button></div>
+    </div>
+    <div class="hcard">
+      <div class="r"><span>Consumo</span><b>hasta $80.000</b></div>
+      <div class="r"><span>Inmobiliario</span><b>hasta 192 meses</b></div>
+      <div class="r"><span>PYMES</span><b>hasta $700.000</b></div>
+      <div class="r"><span>Plazo fijo</span><b>hasta 6,50% anual</b></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-bottom:0">
+    <span class="mono" style="color:var(--muted)">Pagos en línea</span>
+    <h2>Paga desde el chat, a cualquier hora</h2>
+    <div class="tiles">
+      <button data-go="cuota"><b>Cuota de crédito</b><span>Consulta tu valor y págalo</span></button>
+      <button data-go="tarjeta"><b>Tarjeta de crédito</b><span>Pago mínimo o total</span></button>
+      <button data-go="servicio"><b>Servicios básicos</b><span>Luz, agua, internet y celular</span></button>
+      <button data-go="dpf"><b>Plazo fijo</b><span>Abre tu inversión y págala</span></button>
+    </div>
+  </section>
+  <section class="sec">
+    <span class="mono" style="color:var(--muted)">Productos</span>
+    <h2>Conoce nuestros productos con el asistente</h2>
+    <div id="prods"></div>
+  </section>
+  <div class="sfoot">Montos, plazos y tasas referenciales tomados de las páginas públicas de andalucia.fin.ec (diciembre de 2026, aplican restricciones). En esta demo el asistente sigue un guion. En producción usa un modelo de lenguaje con la base de conocimiento de la cooperativa y se conecta a sus sistemas reales.</div>
+  </div>
+</main>
+
+<main id="bo">
+  <span class="mono live">En vivo</span>
+  <h2>Back Office: así trabaja el agente</h2>
+  <p class="sub">Casos de ejemplo que se reproducen solos. Mira a qué pantalla entra el agente en cada paso de la conversación.</p>
+  <div id="ctl"><div id="cases"></div><button id="pp">Pausar</button></div>
+  <div id="now">Esperando a que el socio escriba en el chat...</div>
+  <div id="stage">
+    <div id="bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></div>
+    <div class="cat"><h3>Conversación con el socio</h3><div id="conv"></div></div>
+    <div class="cat"><h3>Atención al socio</h3>
+      <div class="scr" data-sc="prod"><div class="bar"><i></i><i></i><i></i><span>Productos y simulador</span><em>✓</em></div><div class="bd"><div class="ic">%</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Responde sobre créditos e inversiones y simula</p></div>
+      <div class="scr" data-sc="crm"><div class="bar"><i></i><i></i><i></i><span>Asesores</span><em>✓</em></div><div class="bd"><div class="ic">☺</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Pasa el caso a un asesor con el resumen</p></div>
+      <div class="scr" data-sc="notif"><div class="bar"><i></i><i></i><i></i><span>Notificaciones</span><em>✓</em></div><div class="bd"><div class="ic">✉</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Envía comprobantes por correo y WhatsApp</p></div>
+    </div>
+    <div class="cat"><h3>Cobro</h3>
+      <div class="scr" data-sc="id"><div class="bar"><i></i><i></i><i></i><span>Identidad del socio</span><em>✓</em></div><div class="bd"><div class="ic">ID</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Verifica que el socio es quien dice ser</p></div>
+      <div class="scr" data-sc="pagos"><div class="bar"><i></i><i></i><i></i><span>Botón de pagos</span><em>✓</em></div><div class="bd"><div class="ic">$</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Cobra y confirma el pago</p></div>
+      <div class="scr" data-sc="rec"><div class="bar"><i></i><i></i><i></i><span>Servicios y recaudaciones</span><em>✓</em></div><div class="bd"><div class="ic">⚡</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Consulta y paga planillas de servicios</p></div>
+    </div>
+    <div class="cat"><h3>Sistemas de la cooperativa</h3>
+      <div class="scr" data-sc="core"><div class="bar"><i></i><i></i><i></i><span>Core / ERP</span><em>✓</em></div><div class="bd"><div class="ic">ERP</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Consulta valores y registra cada pago</p></div>
+      <div class="scr" data-sc="conta"><div class="bar"><i></i><i></i><i></i><span>Contabilidad</span><em>✓</em></div><div class="bd"><div class="ic">≡</div><div class="sk"><u></u><u></u><u></u></div></div><p class="st">Concilia y contabiliza los pagos</p></div>
+    </div>
+  </div>
+  <p class="bnote">Prototipo simulado. Los sistemas reales se definen con las interrogantes de la propuesta.</p>
+</main>
+
+<div id="teaser" hidden><b>¿Vas a pagar tu cuota? 👋</b><span>Hazlo aquí mismo en un minuto.</span></div>
+<button id="launch" aria-label="Abrir asistente"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></button>
+<div class="chat" role="dialog" aria-label="Asistente virtual">
+  <div class="chead"><div class="ava">A</div><div class="t">Asistente virtual<small>Demo · en línea</small></div><button id="reset">Reiniciar</button><button id="close" aria-label="Cerrar">✕</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form id="f"><input id="in" autocomplete="off" placeholder="Escribe tu mensaje..." aria-label="Mensaje"><button>Enviar</button></form>
+</div>
+
+<script>
+
+const P = {
+  consumo:{n:"Crédito de Consumo",d:"Para gastos personales, viajes, estudios o lo que necesites.",max:80000,pl:96,t:13.50,
+    req:["Documento de identidad","Planilla de servicio básico","Certificado de trabajo, 3 últimos roles de pago o estado de cuenta de 3 meses","Mecanizado del IESS","Matrícula de vehículo o impuesto predial, si aplica"]},
+  micro:{n:"Microcrédito",d:"Para ampliar tu negocio, iniciar uno propio o comprar maquinaria.",max:80000,pl:96,t:14.00,desde:true,
+    req:["Tener entre 18 y 79 años","Documento de identidad y servicio básico","Croquis de residencia y del negocio","RUC o RISE y justificación de ingresos (independientes)","Matrícula de vehículo o impuesto predial, si aplica"]},
+  inmobiliario:{n:"Crédito Inmobiliario",d:"Para comprar tu casa o departamento, con la propiedad como respaldo.",max:180000,pl:192,t:8.60,
+    req:["Documento de identidad, servicio básico y croquis","Estado de cuenta de los últimos 3 meses","Roles de pago y mecanizado del IESS, o RUC y declaraciones","Certificado de gravámenes y escritura del inmueble","Informe de regulación metropolitana y ficha catastral"]},
+  vehicular:{n:"Crédito Vehicular",d:"Para tu vehículo, de uso particular o de trabajo.",max:80000,pl:72,t:13.30,
+    req:["Cédula y papeleta de votación","Servicio básico con 3 meses de antigüedad","Mecanizado del IESS, roles de pago o estados de cuenta","Declaraciones de IVA y renta (independientes)","Croquis del domicilio, si aplica"]},
+  pymes:{n:"Crédito PYMES",d:"Para activo fijo o capital de trabajo de tu empresa.",max:700000,pl:96,t:9.30,
+    req:["RUC o RIMPE y permisos","Declaraciones de impuesto a la renta y balances","Declaraciones de IVA de 12 meses","Estados de cuenta de 6 meses","Proforma del activo y plan de inversión"]},
+  emprende:{n:"Emprende Mujer",d:"Microcrédito para mujeres emprendedoras. No requiere firma del cónyuge.",max:3000,pl:48,t:13.99,
+    req:["Cédula de identidad","Servicio básico con 3 meses de antigüedad","Croquis del domicilio o del negocio, si aplica","RUC o RIMPE, según el caso"]},
+  quiero:{n:"Microcrédito Quiero Ser",d:"Microcrédito pensado para mujeres que quieren crecer.",max:20000,pl:72,t:12.99,
+    req:["Tener entre 18 y 79 años","Documento de identidad y servicio básico","Croquis de residencia y del negocio","RUC, declaraciones y estados de cuenta de 3 meses (independientes)"]}
+};
+const DPF = {min:100, t:6.50};
+const $ = s => document.querySelector(s);
+const msgs = $("#msgs"), logEl = $("#feed");
+const money = n => "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,/g,"_").replace(".",",").replace(/_/g,".");
+const money0 = n => "$" + Number(n).toLocaleString("en-US").replace(/,/g,".");
+let S = {}, queue = Promise.resolve(), gen = 0;
+
+function scroll(){ msgs.scrollTop = msgs.scrollHeight; }
+function add(el){ msgs.appendChild(el); scroll(); return el; }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function clearChips(){ msgs.querySelectorAll(".chips").forEach(c=>c.remove()); }
+function user(t){ clearChips(); const e=el("div","m u"); e.textContent=t; add(e); }
+function later(fn, ms=550){
+  const g = gen;
+  queue = queue.then(()=>new Promise(res=>{
+    if(g!==gen) return res();
+    const ty = add(el("div","typing","<i></i><i></i><i></i>"));
+    setTimeout(()=>{ ty.remove(); if(g===gen) fn(); res(); }, ms);
+  }));
+}
+function bot(t){ later(()=>{ const e=el("div","m b"); e.textContent=t; add(e); }); }
+function card(html, cls=""){ later(()=>add(el("div","card "+cls, html)), 450); }
+function chips(list){ later(()=>{ const c=el("div","chips"); list.forEach(([label,fn])=>{ const b=el("button"); b.type="button"; b.textContent=label; b.onclick=()=>{ user(label); fn(); }; c.appendChild(b); }); add(c); }, 150); }
+/* Back Office autónomo: reproduce casos de ejemplo por su cuenta */
+const SCN = [
+ {n:"Pago de cuota",st:[["s","Hola, quiero pagar mi cuota"],["prod","Entiende que el socio quiere pagar su cuota."],["a","Con gusto. Te envío un código a tu celular para verificarte."],["id","Envía el código al celular y confirma que es el socio."],["core","Consulta el crédito, la cuota y la fecha de pago."],["a","Tu cuota es de $187,45 y vence el 5 de enero. ¿La pagamos?"],["s","Sí, con mi cuenta de ahorros"],["pagos","Cobra $187,45 con débito de la cuenta del socio."],["core","Registra el pago en el crédito y actualiza el saldo."],["conta","Concilia el pago y genera el asiento contable."],["notif","Envía el comprobante por correo y WhatsApp."],["a","Listo, tu cuota quedó pagada. Te envié el comprobante."]]},
+ {n:"Pago de servicio",st:[["s","Necesito pagar la luz"],["prod","Entiende que el socio quiere pagar un servicio."],["a","Claro. ¿Cuál es tu número de suministro?"],["s","1400-235-7"],["rec","Consulta el valor pendiente con la empresa eléctrica."],["a","Debes $38,72. ¿Cómo quieres pagar?"],["s","Con tarjeta"],["pagos","Abre el botón de pagos y cobra $38,72."],["rec","Avisa al proveedor que la planilla quedó pagada."],["core","Registra la recaudación en el sistema."],["conta","Concilia el pago y genera el asiento contable."],["notif","Envía el comprobante por correo y WhatsApp."],["a","Pagado. Aquí tienes tu comprobante."]]},
+ {n:"Inversión a plazo fijo",st:[["s","Quiero invertir $2.000 a 6 meses"],["prod","Calcula el rendimiento con la tasa vigente."],["a","Al vencimiento recibes $2.065,00. ¿Lo contratamos?"],["s","Sí, hagámoslo"],["id","Verifica al socio con un código al celular."],["pagos","Cobra $2.000 con el botón de pagos."],["core","Crea el certificado de depósito a plazo fijo."],["conta","Concilia el pago y genera el asiento contable."],["notif","Envía el certificado por correo."],["a","Tu inversión quedó abierta. Te envié el certificado."]]},
+ {n:"Pago de tarjeta",st:[["s","Quiero pagar mi tarjeta de crédito"],["id","Verifica al socio con un código al celular."],["core","Consulta el saldo de la tarjeta y el pago mínimo."],["a","Tu pago mínimo es $45,20 y el total $312,80. ¿Cuál pagamos?"],["s","El total"],["pagos","Cobra $312,80 por transferencia."],["core","Aplica el pago a la tarjeta y libera el cupo."],["conta","Concilia el pago y genera el asiento contable."],["notif","Envía el comprobante por correo y WhatsApp."],["a","Listo, pago aplicado. Tu cupo ya está disponible."]]},
+ {n:"Consulta de crédito",st:[["s","¿Qué crédito me sirve para comprar un carro?"],["prod","Busca las condiciones del Crédito Vehicular."],["a","El Crédito Vehicular financia hasta $80.000 a 72 meses. ¿Simulo tu cuota?"],["s","Sí, $15.000 a 48 meses"],["prod","Calcula la cuota fija con la tasa vigente."],["a","Tu cuota sería de unos $405 al mes. ¿Te paso con un asesor?"],["s","Sí, por favor"],["crm","Pasa el caso a un asesor con el resumen."],["a","Listo, un asesor te contactará hoy."]]}
+];
+let bi = 0, bj = 0, bT = null, bPause = false, boCur = null;
+const isBo = ()=>document.body.classList.contains("bo");
+function moveBot(w){ const bt=$("#bot"); if(!w){ bt.style.transform="translate(330px,-20px)"; return; } bt.style.transform=`translate(${w.offsetLeft+w.offsetWidth-30}px,${w.offsetTop-16}px)`; }
+function boReset(){ document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on","done")); $("#conv").innerHTML=""; bj=0; boCur=null; moveBot(null);
+  document.querySelectorAll("#cases button").forEach((b,k)=>b.classList.toggle("act",k===bi)); $("#now").innerHTML=`<b>${SCN[bi].n}</b><span>Empieza una nueva conversación...</span>`; }
+function boStep(){
+  clearTimeout(bT); if(!isBo() || bPause) return;
+  const st = SCN[bi].st;
+  if(bj >= st.length){ bT=setTimeout(()=>{ bi=(bi+1)%SCN.length; boReset(); bT=setTimeout(boStep,900); },3200); return; }
+  const [k,t] = st[bj++];
+  document.querySelectorAll(".scr.on").forEach(x=>{ x.classList.remove("on"); x.classList.add("done"); });
+  if(k==="s" || k==="a"){
+    const e=el("div","cm "+k); e.textContent=t; const c=$("#conv"); c.appendChild(e); c.scrollTop=c.scrollHeight;
+    $("#bot").classList.remove("go"); bT=setTimeout(boStep, k==="s"?1500:2000); return;
+  }
+  const w=document.querySelector(`[data-sc="${k}"]`); boCur=w;
+  w.classList.remove("done"); void w.offsetWidth; w.classList.add("on"); w.querySelector(".st").textContent=t;
+  $("#now").innerHTML=`<b>${w.querySelector(".bar span").textContent}</b><span></span>`; $("#now span").textContent=t;
+  $("#bot").classList.add("go"); moveBot(w); setTimeout(()=>moveBot(w),320);
+  bT=setTimeout(boStep,1900);
+}
+function log(){} function row(){} function kpis(){} const K = {};
+addEventListener("resize",()=>moveBot(boCur));
+const cuota = (m,n,t) => { const r=t/1200; return m*r/(1-Math.pow(1+r,-n)); };
+const num = s => { const x = parseFloat(String(s).replace(/[^\d.,]/g,"").replace(/\.(?=\d{3}\b)/g,"").replace(",",".")); return isNaN(x)?null:x; };
+
+/* ---------- Inicio ---------- */
+function home(first){
+  S = {};
+  if(first){
+    bot("Hola, soy el asistente virtual de la cooperativa. Aquí puedes pagar tu cuota, tu tarjeta o tus servicios, abrir una inversión y conocer nuestros créditos, sin salir del chat.");
+    log("WEB","Nueva conversación iniciada desde el pop-up del sitio.");
+  }
+  bot("¿Qué quieres hacer hoy?");
+  mainChips();
+}
+function mainChips(){
+  chips([["Pagar mi cuota",cuotaStart],["Pagar mi tarjeta",tarjetaStart],["Pagar un servicio",servStart],["Invertir a plazo fijo",dpfStart],["Conocer los créditos",needs]]);
+}
+
+/* ---------- Créditos ---------- */
+function needs(){
+  S = {};
+  bot("Con gusto. Cuéntame para qué lo necesitas y te muestro la mejor opción.");
+  chips([["Gastos personales",()=>product("consumo")],["Mi negocio",()=>product("micro")],["Casa o departamento",()=>product("inmobiliario")],["Un vehículo",()=>product("vehicular")],["Mi empresa (PYME)",()=>product("pymes")],["Soy emprendedora",mujer]]);
+}
+function mujer(){
+  bot("Tenemos dos opciones pensadas para mujeres. ¿Cuánto necesitas aproximadamente?");
+  chips([["Hasta $3.000",()=>product("emprende")],["Hasta $20.000",()=>product("quiero")]]);
+}
+function product(k){
+  S = {k}; const p = P[k];
+  log("CONOCIMIENTO",`Busca condiciones vigentes de "${p.n}".`,"si tasas y condiciones se leen del core o de un tarifario que mantiene la cooperativa");
+  bot("Esta es la opción que mejor encaja con lo que me cuentas.");
+  card(`<h4>${p.n}</h4><p>${p.d}</p>
+    <div class="kv"><div><span>Monto</span><b>hasta ${money0(p.max)}</b></div><div><span>Plazo</span><b>hasta ${p.pl} meses</b></div><div><span>Tasa anual</span><b>${p.desde?"desde ":""}${p.t.toFixed(2).replace(".",",")}%</b></div></div>
+    <div class="fine">Tasa referencial publicada. Aplican restricciones.</div>`);
+  productChips();
+}
+function productChips(){
+  chips([["Simular mi cuota",simStart],["Ver requisitos",reqs],["Hablar con un asesor",asesor],["Ver otros créditos",needs]]);
+}
+function reqs(){
+  const p = P[S.k]; if(!p) return needs();
+  card(`<h4>Requisitos · ${p.n}</h4><ul>${p.req.map(r=>`<li>${r}</li>`).join("")}</ul><div class="fine">Lista resumida. Un asesor te acompaña con la solicitud.</div>`);
+  productChips();
+}
+function simStart(){
+  const p = P[S.k]; if(!p) return needs();
+  S.wait = "monto";
+  bot(`¿Qué monto necesitas? Puedes pedir hasta ${money0(p.max)}.`);
+  const base = p.max>=80000 ? [5000,10000,20000] : p.max>=20000 ? [3000,8000,15000] : [1000,2000,3000];
+  chips(base.map(v=>[money0(v),()=>gotMonto(v)]));
+}
+function gotMonto(v){
+  const p = P[S.k];
+  if(v==null || v<=0){ bot("No entendí el monto. Escríbelo en números, por ejemplo 8000."); return; }
+  if(v>p.max){ bot(`El máximo para ${p.n} es ${money0(p.max)}. Dime un monto dentro de ese límite.`); return; }
+  S.m = v; S.wait = "plazo";
+  bot("¿En cuántos meses te gustaría pagarlo?");
+  const opts = [12,24,36,48,60,p.pl].filter((x,i,a)=>x<=p.pl && a.indexOf(x)===i).slice(-4);
+  chips(opts.map(n=>[n+" meses",()=>gotPlazo(n)]));
+}
+function gotPlazo(n){
+  const p = P[S.k];
+  if(n==null || n<1){ bot("Dime el plazo en meses, por ejemplo 36."); return; }
+  n = Math.round(n);
+  if(n>p.pl){ bot(`El plazo máximo es de ${p.pl} meses. Elige un plazo menor.`); return; }
+  S.n = n; S.wait = null; S.c = cuota(S.m,n,p.t);
+  log("SIMULADOR",`Calcula cuota fija: ${money0(S.m)} a ${n} meses al ${p.t}%.`,"método de amortización, seguro de desgravamen y otros cargos que la cooperativa incluye en la cuota");
+  card(`<h4>Tu simulación</h4><p>${p.n} · ${money0(S.m)} a ${n} meses</p>
+    <div class="big">${money(S.c)} <span style="font-size:14px;font-weight:400;color:var(--muted)">al mes</span></div>
+    <div class="kv"><div><span>Total a pagar</span><b>${money(S.c*n)}</b></div><div><span>Intereses</span><b>${money(S.c*n-S.m)}</b></div><div><span>Tasa anual</span><b>${p.t.toFixed(2).replace(".",",")}%</b></div></div>
+    <div class="fine">Cálculo referencial con cuota fija. No incluye seguros ni otros cargos. No es una oferta de crédito.</div>`);
+  chips([["Hablar con un asesor",asesor],["Cambiar valores",simStart],["Volver al inicio",()=>home()]]);
+}
+function endChips(){ chips([["Pagar otra cosa",()=>home()],["Conocer los créditos",needs]]); }
+
+/* ---------- Plazo fijo (compra con pago) ---------- */
+function dpfStart(){
+  S = {flow:"dpf", wait:"dpfm"};
+  log("CONOCIMIENTO","Busca condiciones de Depósito a Plazo Fijo.");
+  bot(`Con el Depósito a Plazo Fijo tu dinero gana hasta ${DPF.t.toFixed(2).replace(".",",")}% anual, desde ${money0(DPF.min)} y desde 31 días. ¿Cuánto quieres invertir?`);
+  chips([[money0(500),()=>dpfMonto(500)],[money0(2000),()=>dpfMonto(2000)],[money0(10000),()=>dpfMonto(10000)]]);
+}
+function dpfMonto(v){
+  if(v==null){ bot("Escribe el monto en números, por ejemplo 2000."); return; }
+  if(v<DPF.min){ bot(`El monto mínimo es ${money0(DPF.min)}. Dime un monto igual o mayor.`); return; }
+  S.m = v; S.wait = "dpfd";
+  bot("¿A qué plazo?");
+  chips([31,90,180,360].map(d=>[d+" días",()=>dpfPlazo(d)]));
+}
+function dpfPlazo(d){
+  if(d==null){ bot("Dime el plazo en días, por ejemplo 180."); return; }
+  d = Math.round(d);
+  if(d<31){ bot("El plazo mínimo es de 31 días."); return; }
+  S.d = d; S.wait = null; S.int = S.m*DPF.t/100*d/360;
+  log("SIMULADOR",`Calcula el rendimiento de ${money0(S.m)} a ${d} días.`);
+  card(`<h4>Tu inversión</h4><p>Depósito a Plazo Fijo · ${money0(S.m)} a ${d} días</p>
+    <div class="big">${money(S.m+S.int)} <span style="font-size:14px;font-weight:400;color:var(--muted)">al vencimiento</span></div>
+    <div class="kv"><div><span>Capital</span><b>${money(S.m)}</b></div><div><span>Interés estimado</span><b>${money(S.int)}</b></div><div><span>Tasa anual</span><b>${DPF.t.toFixed(2).replace(".",",")}%</b></div></div>
+    <div class="fine">Cálculo con la tasa máxima publicada. La tasa real depende de monto y plazo.</div>`);
+  chips([["Contratar y pagar",()=>pay(S.m,"Depósito a Plazo Fijo","dpf")],["Cambiar valores",dpfStart]]);
+}
+
+/* ---------- Pagos ---------- */
+let verified = false;
+function verify(next){
+  if(verified) return next();
+  bot("Para mostrarte tus valores necesito verificar que eres tú. Te envío un código al celular que tienes registrado.");
+  chips([["Simular verificación",()=>{
+    verified = true;
+    log("IDENTIDAD","Envía un código al celular registrado y confirma que es el socio.");
+    bot("Listo, identidad verificada.");
+    next();
+  }]]);
+}
+function cuotaStart(){
+  S = {};
+  verify(()=>{
+    log("CORE","Consulta el crédito vigente, la cuota y la fecha de pago.");
+    card(`<h4>Crédito de Consumo ****4821</h4><p>Datos de ejemplo</p>
+      <div class="kv"><div><span>Cuota</span><b>${money(187.45)}</b></div><div><span>Vence</span><b>05 ene 2027</b></div><div><span>Cuotas restantes</span><b>14</b></div></div>`);
+    chips([["Pagar cuota ahora",()=>pay(187.45,"Cuota de crédito ****4821","cuota")],["Pagar otra cosa",()=>home()]]);
+  });
+}
+function tarjetaStart(){
+  S = {};
+  verify(()=>{
+    log("CORE","Consulta el saldo de la tarjeta de crédito y el pago mínimo.");
+    card(`<h4>Tarjeta de crédito ****7310</h4><p>Datos de ejemplo</p>
+      <div class="kv"><div><span>Pago mínimo</span><b>${money(45.20)}</b></div><div><span>Pago total</span><b>${money(312.80)}</b></div><div><span>Vence</span><b>10 ene 2027</b></div></div>`);
+    chips([["Pagar el mínimo",()=>pay(45.20,"Tarjeta de crédito ****7310","tarjeta")],["Pagar el total",()=>pay(312.80,"Tarjeta de crédito ****7310","tarjeta")]]);
+  });
+}
+const SERV = {"Luz eléctrica":38.72,"Agua potable":14.35,"Internet y teléfono":29.90,"Plan celular":22.40};
+function servStart(){
+  S = {};
+  bot("¿Qué servicio quieres pagar?");
+  chips(Object.keys(SERV).map(n=>[n,()=>servPick(n)]));
+}
+function servPick(n){
+  S.serv = n; S.wait = "sumin";
+  bot(`Dime el número de suministro o contrato de ${n.toLowerCase()}.`);
+  chips([["Usar número de ejemplo",()=>servNum("1400-235-7")]]);
+}
+function servNum(t){
+  S.wait = null;
+  log("RECAUDACIÓN",`Consulta el valor pendiente de ${S.serv.toLowerCase()} con el proveedor.`);
+  card(`<h4>${S.serv}</h4><p>Suministro ${String(t).slice(0,14)} · datos de ejemplo</p><div class="big">${money(SERV[S.serv])}</div><div class="fine">Valor pendiente a la fecha.</div>`);
+  chips([["Pagar ahora",()=>pay(SERV[S.serv],S.serv,"servicio")],["Pagar otro servicio",servStart]]);
+}
+function pay(amount, concept, kind){
+  S.pay = {amount, concept, kind: kind||"dpf"};
+  bot(`Vas a pagar ${money(amount)} por ${concept}. ¿Cómo prefieres pagar?`);
+  chips([["Débito de mi cuenta de la cooperativa",()=>doPay("Débito de cuenta de ahorros")],["Tarjeta de débito o crédito",()=>doPay("Tarjeta con botón de pagos")],["Transferencia desde otro banco",()=>doPay("Transferencia interbancaria")]]);
+}
+function doPay(method){
+  const {amount, concept, kind} = S.pay, ref = "TX-" + Date.now().toString().slice(-8);
+  bot("Te abro la ventana segura de pago. En esta demo no ingresas ningún dato, es una simulación.");
+  log("PAGOS",`Abre el cobro por ${money(amount)} con ${method.toLowerCase()}.`);
+  later(()=>{},900);
+  log("PAGOS",`Pago autorizado, referencia ${ref}.`);
+  if(kind==="servicio") log("RECAUDACIÓN","Avisa al proveedor del servicio que la planilla quedó pagada.");
+  log("CORE",{cuota:"Registra el pago en el crédito y actualiza el saldo.",tarjeta:"Aplica el pago a la tarjeta y libera el cupo.",servicio:"Registra la recaudación en el sistema.",dpf:"Crea el certificado de depósito a plazo fijo."}[kind]);
+  log("CONTABILIDAD","Concilia el pago y genera el asiento contable.");
+  log("NOTIFICACIÓN","Envía el comprobante por correo y WhatsApp.");
+  card(`<h4>Pago aprobado</h4><p>${concept}</p>
+    <div class="big">${money(amount)}</div>
+    <div class="kv"><div><span>Método</span><b style="font-size:12.5px">${method}</b></div><div><span>Referencia</span><b style="font-size:12.5px">${ref}</b></div><div><span>Estado</span><b>Aprobado</b></div></div>
+    <div class="fine">Transacción simulada. No se movió dinero.</div>`,"ok");
+  bot({cuota:"Tu cuota quedó pagada. Te envié el comprobante.",tarjeta:"Tu pago quedó aplicado a la tarjeta. Te envié el comprobante.",servicio:"Tu servicio quedó pagado. Te envié el comprobante.",dpf:"Tu inversión quedó abierta. Te envié el certificado y lo verás también en la banca en línea."}[kind]);
+  endChips();
+}
+
+/* ---------- Asesor ---------- */
+function asesor(){
+  log("CRM","Transfiere la conversación a un asesor con el resumen de lo conversado.","herramienta de atención actual (call center, WhatsApp, CRM)");
+  bot("Te paso con un asesor. Le envío el resumen de lo que hemos conversado para que no tengas que repetir nada.");
+  card(`<h4>Asesor asignado</h4><p>En producción el asesor continúa en este mismo chat, por WhatsApp o por llamada, en horario de atención.</p>`);
+  chips([["Seguir con el asistente",()=>home()]]);
+}
+
+/* ---------- Texto libre ---------- */
+const KEYS = [[/consumo|personal|viaje|deuda/, "consumo"],[/micro|negocio|maquinaria|local/, "micro"],[/inmobili|hipotec|casa|depart|vivienda/, "inmobiliario"],[/veh[ií]c|carro|auto|moto/, "vehicular"],[/pyme|empresa|capital de trabajo|activo fijo/, "pymes"],[/emprende mujer/, "emprende"],[/quiero ser/, "quiero"]];
+function onText(t){
+  const s = t.toLowerCase();
+  if(S.wait==="monto") return gotMonto(num(t));
+  if(S.wait==="plazo") return gotPlazo(num(t));
+  if(S.wait==="sumin") return servNum(t);
+  if(S.wait==="dpfm") return dpfMonto(num(t));
+  if(S.wait==="dpfd") return dpfPlazo(num(t));
+  if(/asesor|humano|persona|agente|llamar/.test(s)) return asesor();
+  if(/tarjeta/.test(s) && /pag/.test(s)) return tarjetaStart();
+  if(/luz|agua|servicio|planilla|internet|celular|tel[eé]fono/.test(s)) return servStart();
+  if(/pagar|cuota|abonar/.test(s) && !/simul|cu[aá]nto/.test(s)) return cuotaStart();
+  if(/plazo fijo|invers|invertir|p[oó]liza|dpf|ahorr/.test(s)) return dpfStart();
+  if(/mujer|emprendedora/.test(s)) return mujer();
+  const hit = KEYS.find(([re])=>re.test(s));
+  if(hit){
+    if(/requisit|document|papeles/.test(s)){ S={k:hit[1]}; return reqs(); }
+    return product(hit[1]);
+  }
+  if(S.k && /requisit|document|papeles/.test(s)) return reqs();
+  if(S.k && /simul|cuota|cu[aá]nto pag/.test(s)) return simStart();
+  if(/solicit|aplicar/.test(s)){ bot("La solicitud la acompaña un asesor. Te paso con uno."); return asesor(); }
+  if(/tasa|inter[eé]s/.test(s)){
+    card(`<h4>Tasas referenciales</h4><ul>${Object.values(P).map(p=>`<li>${p.n}: ${p.desde?"desde ":""}${p.t.toFixed(2).replace(".",",")}%</li>`).join("")}</ul><div class="fine">Tasas anuales publicadas. Aplican restricciones.</div>`);
+    return chips([["Quiero un crédito",needs],["Volver al inicio",()=>home()]]);
+  }
+  if(/cr[eé]dito|pr[eé]stamo|financ|plata|dinero/.test(s)) return needs();
+  if(/hola|buen[oa]s|gracias/.test(s)){ bot("¡Con gusto! ¿En qué te ayudo?"); return mainChips(); }
+  bot("En esta demo respondo sobre pagos, plazo fijo y créditos. En producción el agente entiende cualquier pregunta sobre los productos de la cooperativa.");
+  mainChips();
+}
+
+$("#f").addEventListener("submit", e=>{ e.preventDefault(); const v=$("#in").value.trim(); if(!v) return; $("#in").value=""; user(v); onText(v); });
+function reset(){ verified=false; gen++; queue=Promise.resolve(); msgs.innerHTML=""; }
+$("#reset").onclick = ()=>{ reset(); home(true); };
+/* ---------- Pop-up, pestañas y back office ---------- */
+let started = false;
+function openChat(go){
+  document.body.classList.add("open"); $("#teaser").hidden = true;
+  if(!started){ started = true; if(!go) home(true); }
+  if(go){
+    reset(); S = {};
+    if(go==="dpf"){ user("Quiero invertir a plazo fijo"); dpfStart(); }
+    else if(go==="cuota"){ user("Quiero pagar mi cuota"); cuotaStart(); }
+    else if(go==="tarjeta"){ user("Quiero pagar mi tarjeta"); tarjetaStart(); }
+    else if(go==="servicio"){ user("Quiero pagar un servicio"); servStart(); }
+    else if(go==="credito"){ user("Quiero un crédito"); needs(); }
+    else { user("Me interesa " + P[go].n); product(go); }
+  }
+  setTimeout(()=>$("#in").focus(),200);
+}
+$("#launch").onclick = ()=>openChat();
+$("#teaser").onclick = ()=>openChat();
+$("#close").onclick = ()=>document.body.classList.remove("open");
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>openChat(b.dataset.go));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  const bo = b.dataset.tab==="bo"; document.body.classList.toggle("bo",bo);
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("act",x===b));
+  window.scrollTo(0,0); clearTimeout(bT); if(bo){ if(!bj) boReset(); else moveBot(boCur); bT=setTimeout(boStep,700); }
+});
+$("#cases").innerHTML = SCN.map((c,k)=>`<button data-k="${k}">${c.n}</button>`).join("");
+document.querySelectorAll("#cases button").forEach(b=>b.onclick=()=>{ clearTimeout(bT); bi=+b.dataset.k; bPause=false; $("#pp").textContent="Pausar"; boReset(); bT=setTimeout(boStep,600); });
+$("#pp").onclick=()=>{ bPause=!bPause; $("#pp").textContent=bPause?"Continuar":"Pausar"; if(!bPause) boStep(); };
+$("#prods").innerHTML = Object.entries(P).map(([k,p])=>`<article><span class="mono">Crédito</span><h3>${p.n}</h3><p>${p.d}</p><div class="pk"><b>hasta ${money0(p.max)}</b><b>${p.pl} meses</b><b>${p.desde?"desde ":""}${p.t.toFixed(2).replace(".",",")}%</b></div><button data-go="${k}">Consultar con el asistente</button></article>`).join("");
+document.querySelectorAll("#prods [data-go]").forEach(b=>b.onclick=()=>openChat(b.dataset.go));
+moveBot(null);
+setTimeout(()=>{ if(!document.body.classList.contains("open")) $("#teaser").hidden=false; },1400);
+</script>
+</body>
+</html>
