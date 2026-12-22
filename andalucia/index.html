@@ -141,12 +141,12 @@ body.open{overflow:hidden}body.open .chat{display:flex;animation:rise .42s cubic
 .doc{position:absolute;left:50%;top:50%;width:290px;height:182px;margin:-91px 0 0 -145px;border-radius:12px;background:linear-gradient(135deg,#f4f7fb,#d9e4f1);color:#1c2b45;padding:12px 14px;display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;gap:9px 13px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translate(34px,46px) rotate(-8deg);animation:dci 1.3s cubic-bezier(.3,.8,.3,1) forwards}
 @keyframes dci{from{transform:translate(70px,240px) rotate(-14deg)}to{transform:none}}
 .dt1{grid-column:1/3;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;font-weight:500;color:var(--brand);border-bottom:1px solid #b9c8dc;padding-bottom:6px}.dt1 span+span{color:var(--muted);font-weight:400}
-.ph1{position:relative;width:84px;height:106px;border-radius:6px;overflow:hidden;background:#aebdd1}.ph1 img{position:absolute;width:300px;left:-93px;top:-6px}
+.ph1{position:relative;width:84px;height:106px;border-radius:6px;overflow:hidden;background:#aebdd1}.ph1 img{position:absolute;width:300px;left:-108px;top:-4px}
 .dl{display:flex;flex-direction:column;line-height:1.2}.dl small{font-size:9.5px;color:#64728a;margin-top:4px}.dl b{font-weight:500;font-size:13.5px}
 .fr{position:absolute;left:50%;top:50%;width:314px;height:206px;margin:-103px 0 0 -157px}.fr i{position:absolute;width:30px;height:30px;border:3px solid #fff;transition:border-color .3s}.fr i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px;border-radius:12px 0 0 0}.fr i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0;border-radius:0 12px 0 0}.fr i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px;border-radius:0 0 0 12px}.fr i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0;border-radius:0 0 12px 0}
 .fix .fr i{border-color:var(--gold)}.got .fr i{border-color:#5fd39a}.fr u{position:absolute;left:10px;right:10px;top:8px;height:46px;opacity:0;background:linear-gradient(180deg,rgba(240,190,64,0),rgba(240,190,64,.32));border-bottom:2px solid var(--gold)}
 .fix:not(.got) .fr u{opacity:1;animation:scn 1.05s ease-in-out infinite alternate}@keyframes scn{from{transform:translateY(-30px)}to{transform:translateY(142px)}}
-.face,.ring{display:none;position:absolute;left:50%;top:50%;width:200px;height:250px;margin:-125px 0 0 -100px}.face{clip-path:ellipse(86px 111px at 50% 50%);background:#71829d}.face img{position:absolute;width:860px;left:-287px;top:-44px;transform-origin:45% 34%}
+.face,.ring{display:none;position:absolute;left:50%;top:50%;width:200px;height:250px;margin:-125px 0 0 -100px}.face{clip-path:ellipse(86px 111px at 50% 50%);background:#71829d}.face img{position:absolute;width:680px;left:-233px;top:-3px;transform-origin:49% 32%}
 .sel .doc,.sel .fr{display:none}.sel .face,.sel .ring{display:block}.ring ellipse{fill:none;stroke:rgba(255,255,255,.35);stroke-width:4}.ring .pr{stroke:var(--gold);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
 .run .ring .pr{stroke-dashoffset:0;transition:stroke-dashoffset 2.1s linear}.sel.got .ring .pr{stroke:#5fd39a;stroke-dashoffset:0}.run:not(.got) .face img{animation:hd 2.1s ease-in-out}@keyframes hd{25%{transform:translateX(-9px) rotate(-1.5deg)}70%{transform:translateX(9px) rotate(1.5deg)}}
 .vt{text-align:center;padding:13px 0 4px}.vt b{display:block;font-weight:500;font-size:17px;color:var(--brand)}.vt span{font-size:13.5px;color:var(--muted)}
@@ -541,7 +541,7 @@ async function openScan(done,again){
     <dl class="ocr" hidden>${[["Nombre","María Elena Pérez Andrade"],["Número de cédula","17•••••42"],["Vigencia","Vigente"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd>${VOK}</div>`).join("")}</dl>
     <p class="leg">Demo. No se usa tu cámara ni se guarda ningún dato.</p>`;
   $("#sh .xx").onclick=()=>{ closePay(); bot("Cancelaste la verificación. No se guardó nada."); again(); };
-  $("#sh .xx").focus({preventScroll:true});
+  $("#sh").tabIndex=-1; $("#sh").style.outline="none"; $("#sh").focus({preventScroll:true});
   const cam=$("#sh .cam"), say2=(a,b)=>{ $("#sh .vt b").textContent=a; $("#sh .vt span").textContent=b; }, li=[...$("#sh").querySelectorAll(".vs li")];
   const step=n=>li.forEach((e,k)=>{ e.className=k<n?"dn":k===n?"on":""; });
   say2("Muestra el frente de tu cédula","Ponla dentro del marco"); await w(1300); if(!live()) return;
