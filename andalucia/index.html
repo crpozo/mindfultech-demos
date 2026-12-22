@@ -135,6 +135,23 @@ body.open{overflow:hidden}body.open .chat{display:flex;animation:rise .42s cubic
 .bio.okk path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s .15s ease forwards}
 .qr{width:150px;height:150px;border:1px solid var(--line);border-radius:14px;padding:10px}
 @keyframes sp{to{transform:rotate(1turn)}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(80px);opacity:0}}
+/* verificación de identidad */
+.vs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px;padding:0}.vs li{font-size:12.5px;color:var(--muted);border-top:3px solid var(--line);padding-top:7px;transition:.3s}.vs .on{color:var(--brand);border-color:var(--brand);font-weight:500}.vs .dn{color:var(--green-ink);border-color:var(--green)}
+.cam{position:relative;height:270px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#33425c,#141c2b)}
+.doc{position:absolute;left:50%;top:50%;width:290px;height:182px;margin:-91px 0 0 -145px;border-radius:12px;background:linear-gradient(135deg,#f4f7fb,#d9e4f1);color:#1c2b45;padding:12px 14px;display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;gap:9px 13px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:translate(34px,46px) rotate(-8deg);animation:dci 1.3s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes dci{from{transform:translate(70px,240px) rotate(-14deg)}to{transform:none}}
+.dt1{grid-column:1/3;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;font-weight:500;color:var(--brand);border-bottom:1px solid #b9c8dc;padding-bottom:6px}.dt1 span+span{color:var(--muted);font-weight:400}
+.ph1{position:relative;width:84px;height:106px;border-radius:6px;overflow:hidden;background:#aebdd1}.ph1 img{position:absolute;width:300px;left:-93px;top:-6px}
+.dl{display:flex;flex-direction:column;line-height:1.2}.dl small{font-size:9.5px;color:#64728a;margin-top:4px}.dl b{font-weight:500;font-size:13.5px}
+.fr{position:absolute;left:50%;top:50%;width:314px;height:206px;margin:-103px 0 0 -157px}.fr i{position:absolute;width:30px;height:30px;border:3px solid #fff;transition:border-color .3s}.fr i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px;border-radius:12px 0 0 0}.fr i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0;border-radius:0 12px 0 0}.fr i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px;border-radius:0 0 0 12px}.fr i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0;border-radius:0 0 12px 0}
+.fix .fr i{border-color:var(--gold)}.got .fr i{border-color:#5fd39a}.fr u{position:absolute;left:10px;right:10px;top:8px;height:46px;opacity:0;background:linear-gradient(180deg,rgba(240,190,64,0),rgba(240,190,64,.32));border-bottom:2px solid var(--gold)}
+.fix:not(.got) .fr u{opacity:1;animation:scn 1.05s ease-in-out infinite alternate}@keyframes scn{from{transform:translateY(-30px)}to{transform:translateY(142px)}}
+.face,.ring{display:none;position:absolute;left:50%;top:50%;width:200px;height:250px;margin:-125px 0 0 -100px}.face{clip-path:ellipse(86px 111px at 50% 50%);background:#71829d}.face img{position:absolute;width:860px;left:-287px;top:-44px;transform-origin:45% 34%}
+.sel .doc,.sel .fr{display:none}.sel .face,.sel .ring{display:block}.ring ellipse{fill:none;stroke:rgba(255,255,255,.35);stroke-width:4}.ring .pr{stroke:var(--gold);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.run .ring .pr{stroke-dashoffset:0;transition:stroke-dashoffset 2.1s linear}.sel.got .ring .pr{stroke:#5fd39a;stroke-dashoffset:0}.run:not(.got) .face img{animation:hd 2.1s ease-in-out}@keyframes hd{25%{transform:translateX(-9px) rotate(-1.5deg)}70%{transform:translateX(9px) rotate(1.5deg)}}
+.vt{text-align:center;padding:13px 0 4px}.vt b{display:block;font-weight:500;font-size:17px;color:var(--brand)}.vt span{font-size:13.5px;color:var(--muted)}
+.ocr{margin:8px 0 0;border-top:1px solid var(--line)}.ocr div{display:grid;grid-template-columns:118px 1fr 16px;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13.5px;opacity:.12;transition:opacity .35s}.ocr div.in{opacity:1}.ocr dt{color:var(--muted)}.ocr dd{margin:0;font-weight:500}.ocr svg{color:var(--green)}
+@media (max-width:380px){.cam{height:240px}.cam>*{scale:.86}}@media (prefers-reduced-motion:reduce){.doc,.fr u,.face img{animation:none!important;transform:none}}
 /* back office */
 #bo{background:var(--soft);min-height:100vh;padding:16px 32px 40px}
 #bo h2{font-weight:500;font-size:22px;margin:0 0 10px;color:var(--brand)}#bo .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
@@ -323,12 +340,12 @@ const GO=t=>`<button class="go" type="button" tabindex="-1">${t}</button>`;
 const RS=h=>`<div class="rs">${h}</div>`, OK=t=>`<div class="ok">${t}</div>`;
 const KP=(...a)=>`<div class="kp3">${a.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join("")}</div>`;
 const TD=(v,n)=>`<td class="${n?"n":""}" data-v="${v}"><span class="tx"></span></td>`;
-const ID=()=>["id","Verifica al socio con un código al celular.",0,"Validar socio",FS(F("Cédula","17•••••42"),SL("Enviar código a","Celular registrado 09•••••214"),F("Código que dictó el socio","482 916"))+GO("Verificar")+RS(OK("Identidad confirmada. María Pérez, socia activa."))];
+const ID=()=>["id","Lee la cédula escaneada y compara el rostro del socio.",0,"Validar socio",FS(SL("Documento recibido","Cédula, foto del frente"),F("Número leído","17•••••42"),F("Nombre leído","María Elena Pérez Andrade","w6"),SL("Prueba de vida","Superada"),SL("Rostro y cédula","Coinciden"))+GO("Validar identidad")+RS(OK("Identidad confirmada. María Pérez, socia activa."))];
 const PAY=(con,val,met,note)=>["pagos",`Cobra ${val} con ${met.toLowerCase()}.`,0,"Nuevo cobro",FS(F("Concepto",con),F("Valor",val),SL("Medio de pago",met),F("Socio","María Pérez"))+GO("Cobrar "+val)+RS(OK(note))];
 const AS=(gl,rows,tot)=>["conta","Genera el asiento contable y concilia el pago.",0,"Nuevo asiento",FS(F("Glosa",gl,"w6"))+`<table style="margin-top:14px"><thead><tr><th>Cuenta</th><th class="n">Debe</th><th class="n">Haber</th></tr></thead><tbody>${rows.map(r=>`<tr>${TD(r[0])}${r[1]?TD(r[1],1):"<td></td>"}${r[2]?TD(r[2],1):"<td></td>"}</tr>`).join("")}</tbody></table>`+GO("Registrar asiento")+RS(OK(`Asiento cuadrado en ${tot} y pago conciliado.`))];
 const NT=(doc,msg)=>["notif",`Envía el ${doc} por correo y WhatsApp.`,0,"Nuevo envío",FS(F("Para","María Pérez"),SL("Canales","Correo y WhatsApp"),SL("Adjunto",doc[0].toUpperCase()+doc.slice(1)+" en PDF","w6"),F("Mensaje",msg,"w6"))+GO("Enviar")+RS(OK("Enviado por correo y WhatsApp."))];
 const SCN = [
- {n:"Pago de cuota",st:[["s","Hola, quiero pagar mi cuota"],["a","Con gusto. Te envié un código a tu celular. ¿Me lo dictas?"],["s","482 916"],ID(),
+ {n:"Pago de cuota",st:[["s","Hola, quiero pagar mi cuota"],["a","Con gusto. Para confirmar que eres tú, escanea tu cédula y mira a la cámara."],["s","Listo, ya la escaneé"],ID(),
   ["core","Busca el crédito de la socia y la cuota pendiente.",1,"Consulta de crédito",FS(F("Buscar socio por cédula","17•••••42"),SL("Producto","Crédito de Consumo"))+GO("Consultar")+RS(KP(["Cuota","$187,45"],["Vence","05 ene 2027"],["Saldo de capital","$2.415,36"],["Cuotas restantes","14"]))],
   ["a","Tu cuota es de $187,45 y vence el 5 de enero. ¿La pagamos?"],["s","Sí, con mi cuenta de ahorros"],
   PAY("Cuota de crédito","$187,45","Débito de cuenta de ahorros","Cobro aprobado. Referencia TX-55120934."),
@@ -345,12 +362,12 @@ const SCN = [
   NT("comprobante","Hola, tu planilla de luz por $38,72 quedó pagada."),["a","Pagado. Te envié el comprobante."]]},
  {n:"Inversión a plazo fijo",st:[["s","Quiero invertir $2.000 a 6 meses"],
   ["prod","Simula la inversión con la tasa publicada.",2,"Simulador de inversión",FS(F("Monto","$2.000,00","w2"),F("Plazo","180 días","w2"),F("Tasa anual","6,50%","w2"))+GO("Calcular")+RS(KP(["Interés estimado","$65,00"],["Recibe al vencimiento","$2.065,00"]))],
-  ["a","Al vencimiento recibirías unos $2.065,00. Si te parece bien, díctame el código que te envié."],["s","Sí, es 482 916"],ID(),
+  ["a","Al vencimiento recibirías unos $2.065,00. Si te parece bien, escanea tu cédula para continuar."],["s","Sí, ya la escaneé"],ID(),
   PAY("Depósito a plazo fijo","$2.000,00","Transferencia bancaria","Fondos recibidos. Referencia TX-55121377."),
   ["core","Crea el certificado de depósito a plazo fijo.",3,"Nuevo depósito a plazo fijo",FS(F("Titular","María Pérez"),F("Monto","$2.000,00"),F("Plazo","180 días","w2"),F("Tasa","6,50%","w2"),F("Vencimiento","20 jun 2027","w2"),F("Referencia de pago","TX-55121377","w6"))+GO("Emitir certificado")+RS(OK("Certificado DPF-20418 emitido."))],
   AS("Apertura de plazo fijo DPF-20418",[["Bancos","$2.000,00",""],["Depósitos a plazo","","$2.000,00"]],"$2.000,00"),
   NT("certificado","Hola María, tu inversión de $2.000,00 quedó abierta."),["a","Tu inversión quedó abierta. Te envié el certificado."]]},
- {n:"Pago de tarjeta",st:[["s","Quiero pagar mi tarjeta de crédito"],["a","Te envié un código a tu celular. ¿Me lo dictas?"],["s","482 916"],ID(),
+ {n:"Pago de tarjeta",st:[["s","Quiero pagar mi tarjeta de crédito"],["a","Claro. Escanea tu cédula y mira a la cámara para confirmar que eres tú."],["s","Listo, ya está"],ID(),
   ["core","Consulta el estado de la tarjeta.",2,"Consulta de tarjeta",FS(F("Buscar socio por cédula","17•••••42"),SL("Tarjeta","Crédito ****7310"))+GO("Consultar")+RS(KP(["Pago mínimo","$45,20"],["Pago total","$312,80"],["Vence","10 ene 2027"]))],
   ["a","Tu pago mínimo es $45,20 y el total $312,80. ¿Cuál pagamos?"],["s","El total, por transferencia"],
   PAY("Tarjeta de crédito ****7310","$312,80","Transferencia bancaria","Fondos recibidos. Referencia TX-55121590."),
@@ -502,15 +519,41 @@ function dpfPlazo(d){
 
 /* ---------- Pagos ---------- */
 let verified = false;
+const VOK='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+const ROST='<img src="https://images.pexels.com/photos/7289728/pexels-photo-7289728.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=620" alt="" onerror="this.remove()">';
 function verify(next){
   if(verified) return next();
-  bot("Para mostrarte tus valores necesito verificar que eres tú. Te envío un código al celular que tienes registrado.");
-  chips([["Simular verificación",()=>{
-    verified = true;
-    log("IDENTIDAD","Verifico tu identidad con el código");
-    bot("Listo, identidad verificada.");
-    next();
-  }]]);
+  const ok=(t,m)=>{ verified=true; log("IDENTIDAD",t); bot(m); next(); };
+  const scan=()=>later(()=>openScan(()=>ok("Valido tu cédula y comparo tu rostro","Gracias, María. Ya confirmé que eres tú."),opts),200);
+  const code=()=>{ log("IDENTIDAD","Envío un código a tu celular y lo valido"); ok("Confirmo tu identidad con el código","Listo, ya confirmé que eres tú."); };
+  const opts=()=>chips([["Escanear mi cédula",scan],["Usar un código al celular",code]]);
+  bot("Para mostrarte tus valores necesito confirmar que eres tú. Escanea tu cédula y mira a la cámara, toma unos segundos.");
+  opts();
+}
+/* verificación simulada: no usa la cámara y el documento es una muestra */
+async function openScan(done,again){
+  const r=++payRun, x=$("#pay"), w=ms=>new Promise(f=>setTimeout(f,ms)), live=()=>r===payRun;
+  x.classList.remove("out"); x.hidden=false;
+  $("#sh").innerHTML=`<div class="hd"><b>Verifica tu identidad</b><span class="sim">Simulación</span><button class="xx" type="button" aria-label="Cancelar verificación">✕</button></div>
+    <ol class="vs"><li class="on">Cédula</li><li>Datos</li><li>Rostro</li></ol>
+    <div class="cam"><div class="doc"><div class="dt1"><span>Cédula</span><span>Muestra</span></div><div class="ph1">${ROST}</div><div class="dl"><small>Nombres</small><b>María Elena</b><small>Apellidos</small><b>Pérez Andrade</b><small>Número</small><b>17•••••42</b></div></div><div class="fr"><i></i><i></i><i></i><i></i><u></u></div><div class="face">${ROST}</div><svg class="ring" viewBox="0 0 200 250" aria-hidden="true"><ellipse cx="100" cy="125" rx="92" ry="117"/><ellipse class="pr" cx="100" cy="125" rx="92" ry="117" pathLength="100"/></svg></div>
+    <div class="vt" role="status"><b></b><span></span></div>
+    <dl class="ocr" hidden>${[["Nombre","María Elena Pérez Andrade"],["Número de cédula","17•••••42"],["Vigencia","Vigente"]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd>${VOK}</div>`).join("")}</dl>
+    <p class="leg">Demo. No se usa tu cámara ni se guarda ningún dato.</p>`;
+  $("#sh .xx").onclick=()=>{ closePay(); bot("Cancelaste la verificación. No se guardó nada."); again(); };
+  $("#sh .xx").focus({preventScroll:true});
+  const cam=$("#sh .cam"), say2=(a,b)=>{ $("#sh .vt b").textContent=a; $("#sh .vt span").textContent=b; }, li=[...$("#sh").querySelectorAll(".vs li")];
+  const step=n=>li.forEach((e,k)=>{ e.className=k<n?"dn":k===n?"on":""; });
+  say2("Muestra el frente de tu cédula","Ponla dentro del marco"); await w(1300); if(!live()) return;
+  cam.classList.add("fix"); say2("No la muevas","Escaneando el documento"); await w(2100); if(!live()) return;
+  cam.classList.add("got"); say2("Captura lista","El documento se lee bien"); await w(800); if(!live()) return;
+  step(1); say2("Leo tus datos","Los comparo con tu ficha de socia"); $("#sh .ocr").hidden=false;
+  for(const d of $("#sh").querySelectorAll(".ocr div")){ await w(520); if(!live()) return; d.classList.add("in"); }
+  await w(1000); if(!live()) return;
+  step(2); $("#sh .ocr").hidden=true; cam.className="cam sel"; say2("Ahora mira a la cámara","Centra tu rostro en el óvalo"); await w(1300); if(!live()) return;
+  cam.classList.add("run"); say2("Gira un poco la cabeza","Compruebo que eres una persona real"); await w(2200); if(!live()) return;
+  cam.classList.add("got"); step(3); say2("Identidad confirmada","Tu rostro coincide con el de la cédula"); await w(1500); if(!live()) return;
+  closePay(); done();
 }
 function cuotaStart(){
   S = {};
@@ -589,7 +632,7 @@ async function confirmPay(m){
   if(r!==payRun) return; show('<div class="bio okk"><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25l8 8 15-17"/></svg></div>',"Pago aprobado",amt); await w(1100);
   if(r!==payRun) return; closePay(); doPay(MED[m][0]);
 }
-$("#pay").addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#sh .xx")) cancelPay();
+$("#pay").addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#sh .xx")){ e.stopPropagation(); $("#sh .xx").click(); }
   if(e.key==="Tab"){ const b=[...$("#sh").querySelectorAll("button")]; if(!b.length) return e.preventDefault(); const l=b[b.length-1], f=b[0]; if(e.shiftKey&&document.activeElement===f){ e.preventDefault(); l.focus(); } else if(!e.shiftKey&&document.activeElement===l){ e.preventDefault(); f.focus(); } } });
 function doPay(method){
   const {amount, concept, kind} = S.pay, ref = "TX-" + Date.now().toString().slice(-8);
