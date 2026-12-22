@@ -24,7 +24,7 @@ body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font
 #bo{display:none}body.bo #bo{display:block}body.bo #site{display:none}
 /* sitio (maqueta) */
 .nav{display:flex;align-items:center;gap:26px;padding:16px 40px;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}.logo i{display:none}.logo{color:var(--brand)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}.logo i{display:none}.nav a.logo{color:var(--brand);font-size:17px}
 .logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
 .nav a{color:var(--brand);text-decoration:none;font-size:14.5px}.nav .sp{flex:1}
 .nav a.btn{background:var(--brand);color:#fff;border-radius:999px;padding:8px 16px}
@@ -49,6 +49,28 @@ body.bo #sw{display:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .tiles button{font:inherit;text-align:left;background:var(--brand-soft);border:1px solid transparent;border-radius:16px;padding:18px;cursor:pointer;transition:.2s}.tiles button:hover{border-color:var(--brand);transform:translateY(-2px)}
 .tiles svg{display:block;margin-bottom:10px}.tiles b{display:block;font-weight:500;font-size:17px;color:var(--brand)}.tiles span{font-size:13.5px;color:var(--muted)}
+.links{display:flex;gap:6px}.links a{padding:7px 11px;border-radius:9px;white-space:nowrap}.links a:hover{background:var(--brand-soft)}.links a[aria-current]{background:var(--brand-soft);font-weight:500;box-shadow:inset 0 -3px 0 var(--gold)}
+/* páginas */
+.ph{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border-bottom:5px solid var(--gold);padding:30px 40px 32px}
+.ph a{color:#fff;opacity:.8;font-size:13.5px;text-decoration:none}.ph a:hover{text-decoration:underline}.ph h1:focus{outline:none}.ph h1{font-weight:500;font-size:38px;line-height:1.1;margin:8px 0;letter-spacing:-.01em}.ph p{margin:0;font-size:16.5px;opacity:.9;max-width:62ch}
+.pgb{padding:32px 40px 44px;max-width:1440px}.pgb h2{font-weight:500;font-size:25px;color:var(--brand);margin:0 0 16px}.pgb h2:not(:first-child){margin-top:38px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.cd{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;background:#fff;overflow:hidden;transition:.2s}.cd:hover{border-color:var(--brand);box-shadow:0 10px 30px rgba(23,56,110,.1)}
+.cd h3{margin:0;font-weight:500;font-size:18.5px;color:var(--brand)}.cd p{margin:0;color:var(--muted);font-size:14px;flex:1}.cd>svg{width:calc(100% + 36px);height:150px;margin:-18px -18px 6px}
+.rate{display:flex;align-items:baseline;gap:7px}.rate b{font-size:30px;font-weight:600;color:var(--brand)}.rate span{font-size:13px;color:var(--muted)}
+.bt{font:inherit;font-size:15px;border:0;border-radius:11px;padding:11px 16px;cursor:pointer;background:var(--brand);color:#fff;text-align:center;text-decoration:none;display:block}.bt:hover{background:var(--brand-2)}.bt.l{background:var(--brand-soft);color:var(--brand)}.bt.l:hover{background:#d9e6f3}.bt.g{background:var(--gold);color:var(--brand);font-weight:500}.bt.g:hover{background:#e5b02f}
+.rw{display:flex;gap:8px;flex-wrap:wrap}.rw>*{flex:1}
+.two2{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.simu{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--soft)}.simu label{display:block;font-size:14px;margin-bottom:18px}.simu label b{float:right;font-weight:600;color:var(--brand);font-size:17px}
+.simu input[type=range]{width:100%;margin-top:12px;accent-color:var(--brand);padding:0;border:0;height:22px;cursor:pointer}
+.simu .bt{width:100%}.simu .res{background:var(--brand);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px}.simu .res span{font-size:13px;opacity:.85}.simu .res strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.01em}
+.pgb .lst{margin:0;padding:0;list-style:none;display:grid;gap:9px}.lst li{padding-left:28px;position:relative;font-size:15px}.lst li::before{content:"✓";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:11.5px;display:grid;place-items:center}
+.fn{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.plas{height:166px;border-radius:14px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:6px;font-size:14px}.plas i{width:34px;height:25px;border-radius:5px;background:linear-gradient(135deg,#f5df9c,#c9a03a)}.plas b{font-weight:500;font-size:17px}.plas small{font-family:var(--mono);letter-spacing:.08em;opacity:.85}
+.sv{display:flex;align-items:center;gap:13px;font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;cursor:pointer;transition:.15s;color:var(--ink)}.sv:hover{border-color:var(--brand);background:var(--brand-soft)}.sv svg{flex:none}.sv b{display:block;font-weight:500;color:var(--brand)}.sv span span{font-size:13px;color:var(--muted)}
+.ban{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}.ban small{color:var(--muted);font-size:13px}.ban strong{display:block;font-size:27px;font-weight:600;color:var(--brand);margin:3px 0 2px}.ban .bt{margin-top:13px}
+.mv{width:100%;border-collapse:collapse;font-size:14.5px}.mv td{padding:11px 4px;border-bottom:1px solid var(--line)}.mv td:last-child{text-align:right;font-weight:500;white-space:nowrap}.mv .in{color:var(--green-ink)}
+#prods .dt{font-size:13.5px;color:var(--brand);text-align:center}
 /* pop-up */
 #launch{position:fixed;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;border:0;background:var(--brand);color:#fff;cursor:pointer;z-index:40;box-shadow:0 10px 30px rgba(23,56,110,.4);display:grid;place-items:center}
 #launch::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);animation:pulse 2s infinite}
@@ -76,25 +98,47 @@ body.open .chat{display:flex;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}body.o
 form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 input{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;outline:none;min-width:0}input:focus{border-color:var(--brand)}
 form button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 16px;font:inherit;cursor:pointer}
+/* hoja de pago dentro del chat */
+#pay{position:absolute;inset:0;z-index:5;background:rgba(13,35,71,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;animation:fd .2s ease}#pay[hidden]{display:none}
+.sh{width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 18px 16px;animation:up .38s cubic-bezier(.2,1,.3,1)}
+#pay.out{opacity:0;transition:opacity .25s}#pay.out .sh{transform:translateY(100%);transition:transform .25s}
+.sh .hd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.sh .hd b{flex:1;font-weight:500;color:var(--ink);font-size:15px}
+.sh .sim{font-family:var(--mono);font-size:10px;letter-spacing:.05em;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:3px 7px;text-transform:uppercase}
+.sh .xx{border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--ink)}
+.sh .am{text-align:center;padding:12px 0 14px}.sh .am strong{display:block;font-weight:600;font-size:38px;letter-spacing:-.02em;color:var(--brand);line-height:1.1}.sh .am span{font-size:13.5px;color:var(--muted)}
+.opt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:7px;cursor:pointer;color:var(--ink);transition:.15s}
+.opt svg{flex:none}.opt div{flex:1;font-size:14.5px;line-height:1.25}.opt small{display:block;color:var(--muted);font-size:12px}
+.opt::after{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #cfd4da;flex:none;box-sizing:border-box}
+.opt[aria-checked=true]{border-color:var(--brand);background:var(--brand-soft)}.opt[aria-checked=true]::after{border:6px solid var(--brand)}
+.sh .go2{width:100%;font:inherit;font-weight:500;font-size:16px;background:var(--brand);color:#fff;border:0;border-radius:14px;padding:14px;margin-top:5px;cursor:pointer;display:flex;gap:9px;justify-content:center;align-items:center}.sh .go2:hover{background:var(--brand-2)}
+.sh button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sh .leg{text-align:center;font-size:11.5px;color:var(--muted);margin:9px 0 0}
+.st2{text-align:center;padding:22px 0 14px;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.st2 b{font-weight:500;font-size:18px}.st2 span{color:var(--muted);font-size:13.5px}
+.bio{position:relative;width:104px;height:104px;display:grid;place-items:center;color:var(--brand)}
+.bio::before{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--brand-soft);border-top-color:var(--brand);animation:sp .8s linear infinite}
+.bio.okk{color:#fff;background:var(--green);border-radius:50%;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}.bio.okk::before{display:none}
+.bio.okk path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s .15s ease forwards}
+.qr{width:150px;height:150px;border:1px solid var(--line);border-radius:14px;padding:10px}
+@keyframes sp{to{transform:rotate(1turn)}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(100%)}}
 /* back office */
 #bo{background:var(--soft);min-height:100vh;padding:16px 32px 40px}
 #bo h2{font-weight:500;font-size:22px;margin:0 0 10px;color:var(--brand)}#bo .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
 .live{display:inline-flex;align-items:center;gap:6px;color:var(--green-ink)}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:bl 1.2s infinite}
-#now{background:var(--brand);color:#fff;border-radius:14px;padding:9px 18px;font-size:16px;max-width:1320px;margin-bottom:10px;min-height:42px;display:flex;align-items:center;gap:10px}
-#now b{color:var(--gold);font-weight:500;white-space:nowrap}
+
+
 #stage{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;max-width:1320px;align-items:start}
-#conv{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;height:500px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#conv{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;height:570px;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .cm{max-width:88%;padding:8px 11px;border-radius:13px;font-size:13.5px;animation:in .3s ease}.cm.s{align-self:flex-end;background:var(--brand);color:#fff;border-top-right-radius:4px}.cm.a{align-self:flex-start;background:var(--soft);border-top-left-radius:4px}
 #ctl{max-width:1320px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}#cases{display:flex;gap:6px;flex-wrap:wrap}
 #ctl button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer}#ctl button.act{background:var(--brand);color:#fff;border-color:var(--brand)}#pp{margin-left:auto}
 body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
 .cat h3{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--muted);margin:0 0 10px}
-#rail{display:flex;gap:18px;flex-wrap:wrap;max-width:1320px;margin-bottom:14px}
-#rail div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#rail small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100%}
-#rail span{font-size:13px;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:5px 11px;transition:.25s}
-#rail span.done{color:var(--green-ink);border-color:#b9ddd6}#rail span.done::after{content:" ✓"}
-#rail span.on{background:var(--brand);border-color:var(--brand);color:#fff}
-#win{--ac:#17386e;position:relative;height:500px;background:#fff;border:1px solid #d9dcdf;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(20,20,20,.12);display:flex;flex-direction:column}
+
+
+
+
+
+#win{--ac:#17386e;position:relative;height:570px;background:#fff;border:1px solid #d9dcdf;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(20,20,20,.12);display:flex;flex-direction:column}
 .wb{display:flex;align-items:center;gap:6px;padding:9px 14px;background:#eceeef;border-bottom:1px solid #d9dcdf}
 .wb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wb i:nth-child(2){background:#febc2e}.wb i:nth-child(3){background:#28c840}
 .wb span{margin-left:10px;flex:1;background:#fff;border-radius:7px;padding:4px 12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
@@ -121,7 +165,7 @@ body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
 @keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@media (max-width:900px){.banner{position:static}#now{flex-wrap:wrap}#prods,.tiles{grid-template-columns:1fr!important}.hart{max-width:340px;margin:auto}.nav{padding:12px 16px;gap:12px}.nav a:not(.btn){display:none}.hero{grid-template-columns:1fr;padding:36px 18px}.hero h1{font-size:32px}.sec,.sfoot{padding-left:18px;padding-right:18px}
+@media (max-width:900px){.banner{position:static}#prods,.tiles{grid-template-columns:1fr!important}.hart{max-width:340px;margin:auto}.nav{padding:12px 16px;gap:12px}.nav{flex-wrap:wrap}.links{order:3;width:100%;overflow-x:auto;margin:0 -4px}.links a{padding:7px 10px}.ph{padding:22px 18px 24px}.ph h1{font-size:28px}.pgb{padding:24px 18px 36px}.two2{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr;padding:36px 18px}.hero h1{font-size:32px}.sec,.sfoot{padding-left:18px;padding-right:18px}
  #bo{padding:18px 12px 120px}#stage{grid-template-columns:minmax(0,1fr)}#conv{height:210px}#win{height:560px}.wm{grid-template-columns:minmax(0,1fr)}.wn{display:none}.wc{padding:14px}.fs label,.fs label.w2{grid-column:span 6}
  .chat{right:8px;bottom:8px;height:calc(100vh - 70px)}#teaser{right:20px;bottom:98px;border-radius:16px 16px 4px 16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -137,11 +181,12 @@ body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
 <main id="site">
   <div id="mock">
   <div class="nav">
-    <div class="logo"><i></i><div>Cooperativa Andalucía<small>Maqueta de demostración</small></div></div>
+    <a class="logo" href="#inicio"><div>Cooperativa Andalucía<small>Maqueta de demostración</small></div></a>
     <span class="sp"></span>
-    <a href="#prods">Cuentas</a><a href="#prods">Inversiones</a><a href="#prods">Créditos</a><a href="#prods">Tarjetas</a><a href="#prods">Servicios</a>
-    <a href="#prods" class="btn">Banca en línea</a>
+    <nav class="links" aria-label="Principal"><a href="#cuentas">Cuentas</a><a href="#inversiones">Inversiones</a><a href="#creditos">Créditos</a><a href="#tarjetas">Tarjetas</a><a href="#servicios">Servicios</a></nav>
+    <a href="#banca" class="btn">Banca en línea</a>
   </div>
+  <div id="home">
   <section class="hero">
     <div>
       <span class="mono" style="opacity:.8">Créditos e inversiones</span>
@@ -166,6 +211,8 @@ body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
     <h2>Conoce nuestros productos con el asistente</h2>
     <div id="prods"></div>
   </section>
+  </div>
+  <div id="pg" hidden></div>
   <div class="sfoot">Montos, plazos y tasas referenciales tomados de las páginas públicas de andalucia.fin.ec (diciembre de 2026, aplican restricciones). En esta demo el asistente sigue un guion. En producción usa un modelo de lenguaje con la base de conocimiento de la cooperativa y se conecta a sus sistemas reales.</div>
   </div>
 </main>
@@ -173,8 +220,6 @@ body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
 <main id="bo">
   <h2>Back Office: así trabaja el agente</h2>
   <div id="ctl"><div id="cases"></div><button id="pp">Pausar</button></div>
-  <div id="now"></div>
-  <div id="rail"></div>
   <div id="stage">
     <div class="cat"><h3>Conversación con el socio</h3><div id="conv"></div></div>
     <div class="cat"><h3>Pantalla del agente</h3>
@@ -195,6 +240,7 @@ body.bo #launch,body.bo #teaser,body.bo .chat{display:none!important}
   <div class="chead"><div class="ava">A</div><div class="t">Asistente virtual<small>Demo · en línea</small></div><button id="reset">Reiniciar</button><button id="close" aria-label="Cerrar">✕</button></div>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <form id="f"><input id="in" autocomplete="off" placeholder="Escribe tu mensaje..." aria-label="Mensaje"><button>Enviar</button></form>
+  <div id="pay" role="dialog" aria-modal="true" aria-label="Pago simulado" hidden><div class="sh" id="sh"></div></div>
 </div>
 
 <script>
@@ -240,14 +286,14 @@ function card(html, cls=""){ later(()=>add(el("div","card "+cls, html)), 450); }
 function chips(list){ later(()=>{ const c=el("div","chips"); list.forEach(([label,fn])=>{ const b=el("button"); b.type="button"; b.textContent=label; b.onclick=()=>{ user(label); fn(); }; c.appendChild(b); }); add(c); }, 150); }
 /* Back Office autónomo: el agente entra a cada sistema y llena las pantallas. Todo es de ejemplo. */
 const SYS = {
- prod:{g:"Atención",n:"Simulador",name:"Productos y simulador",c:"#17386e",nav:["Catálogo","Simulador de crédito","Simulador de inversión","Tarifario"]},
- crm:{g:"Atención",n:"Asesores",name:"Gestión de asesores",c:"#17386e",nav:["Bandeja","Nuevo caso","Agenda"]},
- id:{g:"Cobro",n:"Identidad",name:"Verificación de identidad",c:"#17386e",nav:["Validar socio","Historial"]},
- pagos:{g:"Cobro",n:"Botón de pagos",name:"Botón de pagos",c:"#17386e",nav:["Nuevo cobro","Transacciones","Reversos"]},
- rec:{g:"Cobro",n:"Servicios",name:"Servicios y recaudaciones",c:"#17386e",nav:["Consultar planilla","Notificar pago","Convenios"]},
- core:{g:"Sistemas",n:"Core / ERP",name:"Core financiero",c:"#17386e",nav:["Socios","Créditos","Tarjetas","Captaciones","Recaudación"]},
- conta:{g:"Sistemas",n:"Contabilidad",name:"Contabilidad",c:"#17386e",nav:["Asientos","Conciliación","Reportes"]},
- notif:{g:"Sistemas",n:"Notificaciones",name:"Notificaciones",c:"#17386e",nav:["Nuevo envío","Plantillas","Enviados"]}
+ prod:{name:"Productos y simulador",c:"#17386e",nav:["Catálogo","Simulador de crédito","Simulador de inversión","Tarifario"]},
+ crm:{name:"Gestión de asesores",c:"#17386e",nav:["Bandeja","Nuevo caso","Agenda"]},
+ id:{name:"Verificación de identidad",c:"#17386e",nav:["Validar socio","Historial"]},
+ pagos:{name:"Botón de pagos",c:"#17386e",nav:["Nuevo cobro","Transacciones","Reversos"]},
+ rec:{name:"Servicios y recaudaciones",c:"#17386e",nav:["Consultar planilla","Notificar pago","Convenios"]},
+ core:{name:"Core financiero",c:"#17386e",nav:["Socios","Créditos","Tarjetas","Captaciones","Recaudación"]},
+ conta:{name:"Contabilidad",c:"#17386e",nav:["Asientos","Conciliación","Reportes"]},
+ notif:{name:"Notificaciones",c:"#17386e",nav:["Nuevo envío","Plantillas","Enviados"]}
 };
 /* constructores de pantalla: data-v es lo que el agente escribe */
 const F=(l,v,w="",sel)=>`<label class="${w}">${l}<span class="v${sel?" sel":""}" data-v="${v}"><span class="tx"></span></span></label>`;
@@ -301,18 +347,13 @@ const SCN = [
 ];
 let bi = 0, bRun = 0, bPause = false;
 const isBo = ()=>document.body.classList.contains("bo");
-const GR = [...new Set(Object.values(SYS).map(x=>x.g))];
-$("#rail").innerHTML = GR.map(g=>`<div><small>${g}</small>${Object.entries(SYS).filter(([,v])=>v.g===g).map(([k,v])=>`<span data-r="${k}">${v.n}</span>`).join("")}</div>`).join("");
 /* espera que respeta Pausar, cambio de caso y cambio de pestaña */
 async function zz(ms,r){ let t=0; while(t<ms||bPause){ const d=Math.min(40,Math.max(8,ms-t)); await new Promise(f=>setTimeout(f,d)); if(r!==bRun) throw 0; if(!bPause) t+=d; } }
 function cur(e){ const w=$("#win").getBoundingClientRect(), b=e.getBoundingClientRect(); $("#cur").style.transform=`translate(${b.left-w.left+Math.min(b.width*.55,190)}px,${b.top-w.top+b.height*.55}px)`; }
-function now(b,t){ $("#now").innerHTML="<b></b><span></span>"; $("#now b").textContent=b; $("#now span").textContent=t; }
 function chrome_(k,m){ const y=SYS[k]; $("#win").style.setProperty("--ac",y.c); $("#wname").textContent=y.name; $("#wurl").textContent="sistema de ejemplo / "+y.nav[m].toLowerCase(); $("#wnav").innerHTML=y.nav.map((n,i)=>`<p class="${i===m?"act":""}">${n}</p>`).join(""); }
 async function screen(st,r){
   const [k,t,m,title,html]=st;
-  document.querySelectorAll("#rail .on").forEach(x=>x.classList.replace("on","done"));
-  const chip=document.querySelector(`[data-r="${k}"]`); chip.classList.remove("done"); chip.classList.add("on");
-  now(SYS[k].name,t); chrome_(k,m);
+  chrome_(k,m);
   const c=$("#wc"); c.innerHTML=`<h4>${title}</h4>${html}`; c.scrollTop=0; c.style.animation="none"; void c.offsetWidth; c.style.animation="";
   const a=$("#wnav .act"); if(a.offsetWidth) cur(a); await zz(650,r);
   for(const f of c.querySelectorAll("[data-v]")){
@@ -330,16 +371,14 @@ async function boPlay(){
   try{ for(;;){
     const sc=SCN[bi];
     document.querySelectorAll("#cases button").forEach((b,k)=>b.classList.toggle("act",k===bi));
-    document.querySelectorAll("#rail span").forEach(x=>x.classList.remove("on","done"));
-    $("#conv").innerHTML=""; now(sc.n,"Empieza una nueva conversación."); chrome_(sc.st.find(x=>x[2]!==undefined)[0],0);
+    $("#conv").innerHTML=""; chrome_(sc.st.find(x=>x[2]!==undefined)[0],0);
     $("#wc").innerHTML='<div class="idle">El agente espera el mensaje del socio.</div>'; $("#cur").style.transform="translate(420px,260px)";
     await zz(700,r);
     for(const st of sc.st){
       if(st[0]==="s"||st[0]==="a"){ const e=el("div","cm "+st[0]); e.textContent=st[1]; const c=$("#conv"); c.appendChild(e); c.scrollTop=c.scrollHeight; await zz(st[0]==="s"?1300:1700,r); }
       else await screen(st,r);
     }
-    document.querySelectorAll("#rail .on").forEach(x=>x.classList.replace("on","done"));
-    now(sc.n,"Caso resuelto sin intervención manual."); await zz(3000,r); bi=(bi+1)%SCN.length;
+    await zz(3000,r); bi=(bi+1)%SCN.length;
   } }catch(e){ if(e!==0) throw e; }
 }
 function log(){} function row(){} function kpis(){} const K = {};
@@ -475,7 +514,8 @@ function tarjetaStart(){
     chips([["Pagar el mínimo",()=>pay(45.20,"Tarjeta de crédito ****7310","tarjeta")],["Pagar el total",()=>pay(312.80,"Tarjeta de crédito ****7310","tarjeta")]]);
   });
 }
-const SERV = {"Luz eléctrica":38.72,"Agua potable":14.35,"Internet y teléfono":29.90,"Plan celular":22.40};
+const SERV = {"Luz eléctrica":38.72,"Agua potable":14.35,"Internet y teléfono":29.90,"Plan celular":22.40,"Impuesto predial":96.15,"Matrícula vehicular":148.60};
+const SNUM = {"Impuesto predial":"número de predio","Matrícula vehicular":"número de placa","Plan celular":"número de celular"};
 function servStart(){
   S = {};
   bot("¿Qué servicio quieres pagar?");
@@ -483,35 +523,71 @@ function servStart(){
 }
 function servPick(n){
   S.serv = n; S.wait = "sumin";
-  bot(`Dime el número de suministro o contrato de ${n.toLowerCase()}.`);
+  bot(`Dime el ${SNUM[n]||"número de suministro o contrato"} de ${n.toLowerCase()}.`);
   chips([["Usar número de ejemplo",()=>servNum("1400-235-7")]]);
 }
 function servNum(t){
   S.wait = null;
+  const q=SNUM[S.serv]||"suministro", n0=q[0].toUpperCase()+q.slice(1);
   log("RECAUDACIÓN",`Consulta el valor pendiente de ${S.serv.toLowerCase()} con el proveedor.`);
-  card(`<h4>${S.serv}</h4><p>Suministro ${String(t).slice(0,14)} · datos de ejemplo</p><div class="big">${money(SERV[S.serv])}</div><div class="fine">Valor pendiente a la fecha.</div>`);
+  card(`<h4>${S.serv}</h4><p>${n0} ${String(t).slice(0,14).replace(/[<>&"]/g,"")} · datos de ejemplo</p><div class="big">${money(SERV[S.serv])}</div><div class="fine">Valor pendiente a la fecha.</div>`);
   chips([["Pagar ahora",()=>pay(SERV[S.serv],S.serv,"servicio")],["Pagar otro servicio",servStart]]);
 }
+/* Hoja de pago: sin campos para escribir, nunca pide datos de tarjeta */
+const ico = b=>`<svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--brand)"/>${b}</svg>`;
+const MED = [
+  ["Cuenta de ahorros","Cuenta de ahorros ****3390","Débito inmediato",'<path d="M8 15l9-6 9 6zM10 17v7M15 17v7M19 17v7M24 17v7M8 26h18" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'],
+  ["Billetera del celular","Apple Pay o Google Pay","Con la tarjeta que ya tienes en tu celular",'<rect x="11" y="7" width="12" height="20" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M15.500 23.500h3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>'],
+  ["Tarjeta guardada","Tarjeta de débito ****2209","Guardada de forma segura",'<rect x="7" y="10" width="20" height="14" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M7 15h20" stroke="var(--gold)" stroke-width="2.500"/>'],
+  ["Código QR","Código QR","Desde la app de otro banco",'<path d="M9 9h6v6H9zM19 9h6v6h-6zM9 19h6v6H9zM19 19h3v3h-3zM23 23h2v2h-2z" stroke="#fff" stroke-width="1.8"/>']
+];
+const FACE = '<svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 15V10a4 4 0 0 1 4-4h5M33 6h5a4 4 0 0 1 4 4v5M42 33v5a4 4 0 0 1-4 4h-5M15 42h-5a4 4 0 0 1-4-4v-5M17 18v3M31 18v3M24 18v8h-2M17 31q7 6 14 0"/></svg>';
+let payRun = 0;
+function closePay(){ payRun++; const x=$("#pay"); if(x.hidden) return; x.classList.add("out"); const r=payRun; setTimeout(()=>{ if(r===payRun){ x.hidden=true; x.classList.remove("out"); } },250); }
 function pay(amount, concept, kind){
   S.pay = {amount, concept, kind: kind||"dpf"};
-  bot(`Vas a pagar ${money(amount)} por ${concept}. ¿Cómo prefieres pagar?`);
-  chips([["Débito de mi cuenta de la cooperativa",()=>doPay("Débito de cuenta de ahorros")],["Tarjeta de débito o crédito",()=>doPay("Tarjeta con botón de pagos")],["Transferencia desde otro banco",()=>doPay("Transferencia interbancaria")]]);
+  bot("Te abro el pago aquí mismo. Elige el medio y confirma.");
+  later(openPay, 350);
 }
+function openPay(){
+  payRun++; const {amount,concept}=S.pay, x=$("#pay"); let m=0;
+  x.classList.remove("out"); x.hidden=false;
+  $("#sh").innerHTML=`<div class="hd"><b>Pago seguro</b><span class="sim">Simulación</span><button class="xx" type="button" aria-label="Cancelar pago">✕</button></div>
+    <div class="am"><strong>${money(amount)}</strong><span>${concept}</span></div>
+    <div role="radiogroup" aria-label="Medio de pago">${MED.map((o,i)=>`<button type="button" class="opt" role="radio" aria-checked="${i===0}">${ico(o[3])}<div>${o[1]}<small>${o[2]}</small></div></button>`).join("")}</div>
+    <button type="button" class="go2">Pagar ${money(amount)}</button><p class="leg">Demo sin cobro real. No se pide ningún dato de tarjeta.</p>`;
+  const ops=[...$("#sh").querySelectorAll(".opt")];
+  ops.forEach((b,i)=>b.onclick=()=>{ m=i; ops.forEach((q,k)=>q.setAttribute("aria-checked",k===i)); $("#sh .go2").textContent=i===3?"Mostrar código QR":"Pagar "+money(amount); });
+  $("#sh .xx").onclick=cancelPay; $("#sh .go2").onclick=()=>confirmPay(m); $("#sh .go2").focus({preventScroll:true});
+}
+function cancelPay(){ closePay(); bot("Cancelaste el pago. No se hizo ningún cobro."); chips([["Intentar de nuevo",()=>later(openPay,250)],["Volver al inicio",()=>home()]]); }
+async function confirmPay(m){
+  const r=++payRun, w=ms=>new Promise(f=>setTimeout(f,ms)), hd='<div class="hd"><b>Pago seguro</b><span class="sim">Simulación</span></div>', amt=money(S.pay.amount);
+  const show=(v,t,d)=>{ $("#sh").innerHTML=`${hd}<div class="st2" role="status">${v}<b>${t}</b><span>${d}</span></div>`; };
+  if(m===3){ /* patrón decorativo, no es un QR escaneable */
+    const c=[]; for(let y=0;y<17;y++) for(let q=0;q<17;q++){ const e=(q<5&&y<5)||(q>11&&y<5)||(q<5&&y>11); if(!e&&(q*7+y*11+q*y)%3===0) c.push(`<rect x="${q}" y="${y}" width="1" height="1"/>`); }
+    const eye=(a,b)=>`<path d="M${a} ${b}h5v5h-5zM${a+1} ${b+1}v3h3v-3z" fill-rule="evenodd"/><rect x="${a+1.75}" y="${b+1.75}" width="1.500" height="1.500"/>`;
+    show(`<svg class="qr" viewBox="0 0 17 17" fill="${"#17386e"}" shape-rendering="crispEdges" aria-hidden="true">${c.join("")}${eye(0,0)}${eye(12,0)}${eye(0,12)}</svg>`,"Escanea con la app de tu banco","QR de ejemplo, el pago se confirma solo"); await w(2600);
+  } else { show(`<div class="bio">${FACE}</div>`,"Confirma con tu huella o rostro",MED[m][1]); await w(1500); }
+  if(r!==payRun) return; show('<div class="bio"></div>',"Procesando",amt); await w(700);
+  if(r!==payRun) return; show('<div class="bio okk"><svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25l8 8 15-17"/></svg></div>',"Pago aprobado",amt); await w(1100);
+  if(r!==payRun) return; closePay(); doPay(MED[m][0]);
+}
+$("#pay").addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#sh .xx")) cancelPay();
+  if(e.key==="Tab"){ const b=[...$("#sh").querySelectorAll("button")]; if(!b.length) return e.preventDefault(); const l=b[b.length-1], f=b[0]; if(e.shiftKey&&document.activeElement===f){ e.preventDefault(); l.focus(); } else if(!e.shiftKey&&document.activeElement===l){ e.preventDefault(); f.focus(); } } });
 function doPay(method){
   const {amount, concept, kind} = S.pay, ref = "TX-" + Date.now().toString().slice(-8);
-  bot("Te abro la ventana segura de pago. En esta demo no ingresas ningún dato, es una simulación.");
   log("PAGOS",`Abre el cobro por ${money(amount)} con ${method.toLowerCase()}.`);
-  later(()=>{},900);
   log("PAGOS",`Pago autorizado, referencia ${ref}.`);
   if(kind==="servicio") log("RECAUDACIÓN","Avisa al proveedor del servicio que la planilla quedó pagada.");
-  log("CORE",{cuota:"Registra el pago en el crédito y actualiza el saldo.",tarjeta:"Aplica el pago a la tarjeta y libera el cupo.",servicio:"Registra la recaudación en el sistema.",dpf:"Crea el certificado de depósito a plazo fijo."}[kind]);
+  log("CORE",{cuota:"Registra el pago en el crédito y actualiza el saldo.",tarjeta:"Aplica el pago a la tarjeta y libera el cupo.",servicio:"Registra la recaudación en el sistema.",cuenta:"Abre la cuenta y acredita el depósito.",dpf:"Crea el certificado de depósito a plazo fijo."}[kind]);
   log("CONTABILIDAD","Concilia el pago y genera el asiento contable.");
   log("NOTIFICACIÓN","Envía el comprobante por correo y WhatsApp.");
   card(`<h4>Pago aprobado</h4><p>${concept}</p>
     <div class="big">${money(amount)}</div>
     <div class="kv"><div><span>Método</span><b style="font-size:12.5px">${method}</b></div><div><span>Referencia</span><b style="font-size:12.5px">${ref}</b></div><div><span>Estado</span><b>Aprobado</b></div></div>
     <div class="fine">Transacción simulada. No se movió dinero.</div>`,"ok");
-  bot({cuota:"Tu cuota quedó pagada. Te envié el comprobante.",tarjeta:"Tu pago quedó aplicado a la tarjeta. Te envié el comprobante.",servicio:"Tu servicio quedó pagado. Te envié el comprobante.",dpf:"Tu inversión quedó abierta. Te envié el certificado y lo verás también en la banca en línea."}[kind]);
+  bot({cuota:"Tu cuota quedó pagada. Te envié el comprobante.",tarjeta:"Tu pago quedó aplicado a la tarjeta. Te envié el comprobante.",servicio:"Tu servicio quedó pagado. Te envié el comprobante.",cuenta:"Recibí tu depósito inicial. Un asesor valida tus documentos y activa la cuenta.",dpf:"Tu inversión quedó abierta. Te envié el certificado y lo verás también en la banca en línea."}[kind]);
   endChips();
 }
 
@@ -534,7 +610,7 @@ function onText(t){
   if(S.wait==="dpfd") return dpfPlazo(num(t));
   if(/asesor|humano|persona|agente|llamar/.test(s)) return asesor();
   if(/tarjeta/.test(s) && /pag/.test(s)) return tarjetaStart();
-  if(/luz|agua|servicio|planilla|internet|celular|tel[eé]fono/.test(s)) return servStart();
+  if(/luz|agua|predial|matr[ií]cula|impuesto|servicio|planilla|internet|celular|tel[eé]fono/.test(s)) return servStart();
   if(/pagar|cuota|abonar/.test(s) && !/simul|cu[aá]nto/.test(s)) return cuotaStart();
   if(/plazo fijo|invers|invertir|p[oó]liza|dpf|ahorr/.test(s)) return dpfStart();
   if(/mujer|emprendedora/.test(s)) return mujer();
@@ -557,8 +633,69 @@ function onText(t){
 }
 
 $("#f").addEventListener("submit", e=>{ e.preventDefault(); const v=$("#in").value.trim(); if(!v) return; $("#in").value=""; user(v); onText(v); });
-function reset(){ verified=false; gen++; queue=Promise.resolve(); msgs.innerHTML=""; }
+function reset(){ closePay(); verified=false; gen++; queue=Promise.resolve(); msgs.innerHTML=""; }
 $("#reset").onclick = ()=>{ reset(); home(true); };
+/* ---------- Cuentas y páginas ---------- */
+const DOC = ["Documento de identidad","Planilla de servicios básicos (agua, luz o teléfono) del lugar donde vives"];
+const C = {
+  socio:{n:"Ahorro Socio",t:"3%",min:55,l:"Apertura desde $55",d:"Tu cuenta de ahorro del día a día, con tu dinero siempre disponible.",req:DOC},
+  infantil:{n:"Ahorro Infantil",t:"4%",min:10,l:"Apertura desde $10",d:"Para menores de hasta 17 años. Aprenden a ahorrar y a cumplir sus metas.",req:["Documento de identidad del menor","Documento de identidad del representante",DOC[1]]},
+  programado:{n:"Ahorro Programado",t:"6,50%",min:20,l:"Desde $20 al mes, mínimo 6 meses",d:"Fija una meta, un plazo y un aporte mensual que se debita de tu cuenta.",req:DOC},
+  futuro:{n:"Proyecto Futuro",t:"5,50%",min:20,l:"Desde $20 al mes, de 2 a 30 años",d:"Un plan de ahorro a largo plazo que incluye un seguro sin costo.",req:DOC},
+  premium:{n:"Andalucía Premium",t:"5%",min:5000,l:"Apertura desde $5.000",d:"Mayor rentabilidad para personas naturales. También hay una versión para empresas.",req:DOC},
+  solido:{n:"Ahorro Sólido",t:"1,3%",min:50,l:"Apertura desde $50",d:"La cuenta de ahorro para empresas y personas jurídicas.",emp:1,req:["Nombramiento y documento de identidad del representante legal","RUC, escrituras y estatutos vigentes","Formulario 101 de los últimos dos años y estados financieros"]}
+};
+function cuentaStart(k){
+  const c=C[k]; S={}; user("Me interesa " + c.n);
+  card(`<h4>${c.n}</h4><p>${c.d}</p><div class="kv" style="grid-template-columns:1fr 1fr"><div><span>Tasa anual</span><b>hasta ${c.t}</b></div><div><span>Monto</span><b>${c.l}</b></div></div><ul>${c.req.map(r=>`<li>${r}</li>`).join("")}</ul><div class="fine">Datos referenciales publicados. Aplican restricciones.</div>`);
+  if(c.emp) bot("Esta cuenta es para empresas, así que un asesor te acompaña con los documentos.");
+  chips([...(c.emp?[]:[["Abrir con "+money0(c.min),()=>pay(c.min,"Depósito inicial, "+c.n,"cuenta")]]),["Hablar con un asesor",asesor],["Volver al inicio",()=>home()]]);
+}
+const head=(t,d,b)=>`<header class="ph">${b||'<a href="#inicio">Inicio</a>'}<h1 tabindex="-1">${t}</h1><p>${d}</p></header>`;
+const REF='<p class="fn">Valores referenciales tomados de las páginas públicas de andalucia.fin.ec en diciembre de 2026. Aplican restricciones.</p>';
+const lst=a=>`<ul class="lst">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const pct=t=>t.toFixed(2).replace(".",",")+"%";
+const PG = {
+ cuentas:()=>head("Cuentas de ahorro","Elige cómo quieres ahorrar y abre tu cuenta desde el chat.")+`<div class="pgb"><div class="gr">${Object.entries(C).map(([k,c])=>`<article class="cd"><h3>${c.n}</h3><div class="rate"><b>${c.t}</b><span>hasta, anual</span></div><p>${c.d}</p><div class="pk"><b>${c.l}</b></div><button class="bt" data-go="c:${k}">${c.emp?"Consultar para mi empresa":"Abrir desde el chat"}</button></article>`).join("")}</div>${REF}</div>`,
+ inversiones:()=>head("Depósito a Plazo Fijo","Tu dinero gana una tasa fija. Simula y contrata en la misma conversación.")+`<div class="pgb two2"><div><h2>Cómo funciona</h2>${lst(["Desde $100 y desde 31 días","Tasa de hasta 6,50% anual, según monto y plazo","Recibes los intereses cada mes o al vencimiento","Depósitos respaldados por la COSEDE"])}<h2>Requisitos</h2>${lst(["Documento de identidad","Planilla de servicio básico reciente","Justificativo del origen de los fondos"])}${REF}</div>
+   <div class="simu"><h2>Simula tu inversión</h2><label>Monto <b id="o1"></b><input type="range" id="r1" min="100" max="50000" step="100" value="2000"></label><label>Plazo <b id="o2"></b><input type="range" id="r2" min="31" max="720" step="1" value="180"></label><div class="res"><span>Recibirías al vencimiento</span><strong id="o3"></strong><span id="o4"></span></div><button class="bt g" id="simgo">Invertir desde el chat</button><p class="fn">Cálculo con la tasa máxima publicada.</p></div></div>`,
+ creditos:()=>head("Créditos","Encuentra el que necesitas, simula tu cuota y resuelve tus dudas con el asistente.")+`<div class="pgb"><div class="gr">${Object.entries(P).map(([k,p])=>`<article class="cd">${ART[k]}<h3>${p.n}</h3><p>${p.d}</p><div class="pk"><b>hasta ${money0(p.max)}</b><b>${p.pl} meses</b><b>${p.desde?"desde ":""}${pct(p.t)}</b></div><div class="rw"><a class="bt" href="#credito-${k}">Simular</a><button class="bt l" data-go="${k}">Preguntar</button></div></article>`).join("")}</div>${REF}</div>`,
+ tarjetas:()=>head("Tarjetas","Compra, retira y paga tu tarjeta sin salir del chat.")+`<div class="pgb"><div class="gr">${[["Débito","linear-gradient(130deg,#17386e,#2f78b8)","Compras de hasta $1.500 diarios y retiros nacionales de hasta $500 diarios, con pago sin contacto.","****2209"],["Crédito Gold","linear-gradient(130deg,#8a6414,#d6a93c)","Más poder de compra y beneficios para tu día a día.","****7310"],["Crédito Platinum","linear-gradient(130deg,#5b6470,#a9b3be)","Una amplia gama de beneficios en distintos lugares.","****0000"],["Crédito Signature","linear-gradient(130deg,#0d0f14,#3a4150)","Aceptación mundial y beneficios únicos.","****0000"]].map(([n,g,d,x],i)=>`<article class="cd"><div class="plas" style="background:${g}"><b>${n}</b><i></i><small>${x}</small></div><h3>${n}</h3><p>${d}</p><button class="bt l" data-go="asesor">Solicitar con un asesor</button></article>`).join("")}</div>
+   <h2>¿Ya tienes tu tarjeta de crédito?</h2><div class="rw" style="max-width:560px"><button class="bt g" data-go="tarjeta">Pagar mi tarjeta</button></div><p class="fn">Las tarjetas de crédito acumulan puntos canjeables por viajes y compras. Imágenes ilustrativas.</p></div>`,
+ servicios:()=>head("Pagos y servicios","Elige qué quieres pagar. El asistente consulta el valor, cobra y te envía el comprobante.")+`<div class="pgb"><h2>Paga ahora</h2><div class="gr">${[["Luz eléctrica","EEQ"],["Agua potable","EMMAP"],["Internet y teléfono","CNT"],["Plan celular","Movistar, Claro y CNT"],["Impuesto predial","Municipio de Quito"],["Matrícula vehicular","SRI"]].map(([n,d])=>`<button class="sv" data-go="s:${n}">${SVI[n]}<span><b>${n}</b><span>${d}</span></span></button>`).join("")}</div>
+   <h2>Tus productos</h2><div class="gr"><button class="sv" data-go="cuota">${ico('<path d="M10 7h14v20H10zM13 13h8M13 18h8" stroke="#fff" stroke-width="1.8"/>')}<span><b>Cuota de crédito</b><span>Consulta tu valor y págalo</span></span></button><button class="sv" data-go="tarjeta">${ico(MED[2][3])}<span><b>Tarjeta de crédito</b><span>Pago mínimo o total</span></span></button></div>
+   <h2>Canales digitales</h2>${lst(["Andalucía Virtual, la banca en línea","Andalucía Móvil, la aplicación para tu celular","Asistente virtual, en esta página y a cualquier hora"])}</div>`,
+ banca:()=>head("Hola, María","Así se vería la banca en línea con el asistente integrado. Datos de ejemplo.")+`<div class="pgb"><div class="gr"><div class="ban"><small>Cuenta de ahorros ****3390</small><strong>$3.482,10</strong><small>Disponible</small><button class="bt l" data-go="servicio">Pagar un servicio</button></div><div class="ban"><small>Crédito de Consumo ****4821</small><strong>$187,45</strong><small>Vence el 5 de enero de 2027</small><button class="bt g" data-go="cuota">Pagar cuota</button></div><div class="ban"><small>Tarjeta de crédito ****7310</small><strong>$312,80</strong><small>Vence el 10 de enero de 2027</small><button class="bt g" data-go="tarjeta">Pagar tarjeta</button></div></div>
+   <h2>Últimos movimientos</h2><table class="mv"><tbody>${[["18 dic","Transferencia recibida","+$650,00"],["15 dic","Pago de luz eléctrica","-$36,90"],["12 dic","Compra con tarjeta de débito","-$48,25"],["05 dic","Cuota de crédito","-$187,45"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2][0]==="+"?"in":""}">${r[2]}</td></tr>`).join("")}</tbody></table></div>`
+};
+const SVI = Object.fromEntries(Object.entries({"Luz eléctrica":'<path d="M19 6l-9 13h6l-2 9 10-13h-6z" fill="var(--gold)"/>',"Agua potable":'<path d="M17 7q8 9 8 13a8 8 0 0 1-16 0q0-4 8-13z" fill="#cfe2f3"/>',"Internet y teléfono":'<path d="M7 15q10-9 20 0M11 19q6-5 12 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="24" r="2" fill="var(--gold)"/>',"Plan celular":MED[1][3],"Impuesto predial":'<path d="M7 17l10-9 10 9M10 16v10h14V16" stroke="#fff" stroke-width="2"/><path d="M15 26v-6h4v6" fill="var(--gold)"/>',"Matrícula vehicular":'<path d="M7 22v-5l3-6h14l3 6v5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="22" r="2.500" fill="var(--gold)"/><circle cx="22" cy="22" r="2.500" fill="var(--gold)"/>'}).map(([k,v])=>[k,ico(v)]));
+function creditoPg(k){ const p=P[k], st=p.max>100000?1000:p.max>5000?500:100, mn=p.max>5000?1000:300;
+  return head(p.n,p.d,'<a href="#creditos">Créditos</a>')+`<div class="pgb two2"><div><h2>Condiciones</h2>${lst(["Hasta "+money0(p.max),"Hasta "+p.pl+" meses plazo","Tasa anual "+(p.desde?"desde ":"de ")+pct(p.t)])}<h2>Requisitos</h2>${lst(p.req)}${REF}</div>
+  <div class="simu"><h2>Simula tu cuota</h2><label>Monto <b id="o1"></b><input type="range" id="r1" min="${mn}" max="${p.max}" step="${st}" value="${Math.round(Math.min(p.max/2,15000)/st)*st}"></label><label>Plazo <b id="o2"></b><input type="range" id="r2" min="6" max="${p.pl}" step="6" value="${Math.min(48,p.pl)}"></label><div class="res"><span>Cuota mensual estimada</span><strong id="o3"></strong><span id="o4"></span></div><button class="bt g" id="simgo">Continuar en el chat</button><p class="fn">Cálculo referencial con cuota fija. No incluye seguros ni otros cargos.</p></div></div>`; }
+function simPg(k){
+  const f=()=>{ const m=+$("#r1").value, n=+$("#r2").value; $("#o1").textContent=money0(m);
+    if(k){ const c=cuota(m,n,P[k].t); $("#o2").textContent=n+" meses"; $("#o3").textContent=money(c); $("#o4").textContent="Total a pagar "+money(c*n); }
+    else { const g=m*DPF.t/100*n/360; $("#o2").textContent=n+" días"; $("#o3").textContent=money(m+g); $("#o4").textContent="Interés estimado "+money(g); } };
+  $("#r1").oninput=$("#r2").oninput=f; f();
+  $("#simgo").onclick=()=>{ const m=+$("#r1").value, n=+$("#r2").value; started=true; openChat(); reset();
+    if(k){ user(`Quiero ${P[k].n} de ${money0(m)} a ${n} meses`); S={k,m}; gotPlazo(n); } else { user(`Quiero invertir ${money0(m)} a ${n} días`); S={flow:"dpf",m}; dpfPlazo(n); } };
+}
+let lastPg="inicio";
+function route(first){
+  let h=location.hash.slice(1)||"inicio"; const bo=h==="back-office";
+  if(bo!==isBo()){ document.body.classList.toggle("bo",bo); document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("act",(x.dataset.tab==="bo")===bo)); if(bo) boPlay(); else bRun++; }
+  window.scrollTo(0,0); if(bo) return;
+  const k=h.startsWith("credito-")?h.slice(8):null; if(!(k?Object.hasOwn(P,k):Object.hasOwn(PG,h))) h="inicio";
+  const same=h===lastPg&&first!==true; lastPg=h; const pg=$("#pg"), ho=h==="inicio";
+  $("#home").hidden=!ho; pg.hidden=ho;
+  document.querySelectorAll(".nav a").forEach(a=>{ const t=a.getAttribute("href").slice(1); if(!ho&&(t===h||(k&&t==="creditos"))) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if(ho||same) return;
+  pg.innerHTML=k?creditoPg(k):PG[h](); if(k||h==="inversiones") simPg(k);
+  if(first!==true) pg.querySelector("h1").focus({preventScroll:true});
+}
+$("#pg").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) openChat(b.dataset.go); });
+addEventListener("hashchange",route);
+
 /* ---------- Pop-up, pestañas y back office ---------- */
 let started = false;
 function openChat(go){
@@ -571,6 +708,9 @@ function openChat(go){
     else if(go==="tarjeta"){ user("Quiero pagar mi tarjeta"); tarjetaStart(); }
     else if(go==="servicio"){ user("Quiero pagar un servicio"); servStart(); }
     else if(go==="credito"){ user("Quiero un crédito"); needs(); }
+    else if(go==="asesor"){ user("Quiero hablar con un asesor"); asesor(); }
+    else if(go.startsWith("s:")){ const n=go.slice(2); user("Quiero pagar " + n.toLowerCase()); servPick(n); }
+    else if(go.startsWith("c:")) cuentaStart(go.slice(2));
     else { user("Me interesa " + P[go].n); product(go); }
   }
   setTimeout(()=>$("#in").focus(),200);
@@ -579,19 +719,16 @@ $("#launch").onclick = ()=>openChat();
 $("#teaser").onclick = ()=>openChat();
 $("#close").onclick = ()=>document.body.classList.remove("open");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>openChat(b.dataset.go));
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
-  const bo = b.dataset.tab==="bo"; document.body.classList.toggle("bo",bo);
-  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("act",x===b));
-  window.scrollTo(0,0); if(bo) boPlay(); else bRun++;
-});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ location.hash = b.dataset.tab==="bo" ? "back-office" : lastPg; });
 $("#cases").innerHTML = SCN.map((c,k)=>`<button data-k="${k}">${c.n}</button>`).join("");
 document.querySelectorAll("#cases button").forEach(b=>b.onclick=()=>{ bi=+b.dataset.k; bPause=false; $("#pp").textContent="Pausar"; boPlay(); });
 $("#pp").onclick=()=>{ bPause=!bPause; $("#pp").textContent=bPause?"Continuar":"Pausar"; };
 const ART = {"consumo": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"92\" y=\"58\" width=\"76\" height=\"66\" rx=\"9\" fill=\"#17386e\"/><path d=\"M116 58v-12q0-6 6-6h16q6 0 6 6v12\" fill=\"none\" stroke=\"#17386e\" stroke-width=\"6\"/><rect x=\"104\" y=\"58\" width=\"6\" height=\"66\" fill=\"#f0bd3f\"/><rect x=\"150\" y=\"58\" width=\"6\" height=\"66\" fill=\"#f0bd3f\"/><path d=\"M184 74h48l5 50h-58z\" fill=\"#ffffff\"/><path d=\"M196 82v-14q0-11 12-11t12 11v14\" fill=\"none\" stroke=\"#2f78b8\" stroke-width=\"4\"/><path d=\"M181 102h54l2 22h-58z\" fill=\"#2f78b8\"/><path d=\"M34 46l30-7-13 11 3 17-9-13z\" fill=\"#ffffff\"/><path d=\"M20 62q10 4 20-6\" stroke=\"#ffffff\" stroke-width=\"2.500\" stroke-dasharray=\"4 4\" fill=\"none\"/></svg>", "micro": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"40\" y=\"98\" width=\"5\" height=\"27\" fill=\"#17386e\"/><circle cx=\"42\" cy=\"92\" r=\"16\" fill=\"#2f78b8\"/><rect x=\"84\" y=\"50\" width=\"152\" height=\"74\" fill=\"#ffffff\"/><rect x=\"84\" y=\"32\" width=\"152\" height=\"20\" fill=\"#17386e\"/><rect x=\"126\" y=\"38\" width=\"68\" height=\"7\" rx=\"3\" fill=\"#f0bd3f\"/><path d=\"M78.0 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#2f78b8\"/><path d=\"M98.5 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#f0bd3f\"/><path d=\"M119.0 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#2f78b8\"/><path d=\"M139.5 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#f0bd3f\"/><path d=\"M160.0 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#2f78b8\"/><path d=\"M180.5 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#f0bd3f\"/><path d=\"M201.0 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#2f78b8\"/><path d=\"M221.5 52h20.5v13a10.250 10.250 0 0 1-20.5 0z\" fill=\"#f0bd3f\"/><rect x=\"100\" y=\"84\" width=\"62\" height=\"30\" fill=\"#cfe2f3\"/><rect x=\"100\" y=\"106\" width=\"62\" height=\"8\" fill=\"#2f78b8\"/><circle cx=\"114\" cy=\"101\" r=\"5\" fill=\"#f0bd3f\"/><circle cx=\"128\" cy=\"101\" r=\"5\" fill=\"#17386e\"/><circle cx=\"142\" cy=\"101\" r=\"5\" fill=\"#f0bd3f\"/><rect x=\"180\" y=\"82\" width=\"34\" height=\"42\" fill=\"#17386e\"/><circle cx=\"208\" cy=\"104\" r=\"2.500\" fill=\"#f0bd3f\"/></svg>", "inmobiliario": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"52\" y=\"98\" width=\"5\" height=\"27\" fill=\"#17386e\"/><circle cx=\"54\" cy=\"86\" r=\"16\" fill=\"#2f78b8\"/><rect x=\"260\" y=\"98\" width=\"5\" height=\"27\" fill=\"#17386e\"/><circle cx=\"262\" cy=\"92\" r=\"16\" fill=\"#2f78b8\"/><rect x=\"100\" y=\"66\" width=\"120\" height=\"58\" fill=\"#ffffff\"/><path d=\"M88 70l72-46 72 46z\" fill=\"#17386e\"/><rect x=\"192\" y=\"28\" width=\"14\" height=\"28\" fill=\"#17386e\"/><rect x=\"146\" y=\"84\" width=\"28\" height=\"40\" fill=\"#2f78b8\"/><circle cx=\"168\" cy=\"105\" r=\"2.500\" fill=\"#f0bd3f\"/><rect x=\"112\" y=\"82\" width=\"22\" height=\"20\" fill=\"#f0bd3f\"/><rect x=\"186\" y=\"82\" width=\"22\" height=\"20\" fill=\"#f0bd3f\"/><path d=\"M123 82v20M112 92h22M197 82v20M186 92h22\" stroke=\"#ffffff\" stroke-width=\"2\"/></svg>", "vehicular": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><g fill=\"#a9c8e3\"><rect x=\"24\" y=\"60\" width=\"30\" height=\"64\"/><rect x=\"58\" y=\"40\" width=\"26\" height=\"84\"/><rect x=\"226\" y=\"66\" width=\"28\" height=\"58\"/><rect x=\"258\" y=\"78\" width=\"34\" height=\"46\"/></g><rect y=\"118\" width=\"320\" height=\"32\" fill=\"#17386e\"/><path d=\"M8 136h304\" stroke=\"#f0bd3f\" stroke-width=\"3\" stroke-dasharray=\"22 14\"/><path d=\"M84 112v-19q0-8 9-10l22-4 20-20q5-5 12-5h34q8 0 13 6l16 19 16 3q10 2 10 11v19z\" fill=\"#f0bd3f\"/><path d=\"M124 79l15-15q3-3 8-3h12v18zM166 61h14q5 0 8 4l11 14h-33z\" fill=\"#ffffff\"/><circle cx=\"116\" cy=\"112\" r=\"14\" fill=\"#141414\"/><circle cx=\"116\" cy=\"112\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"206\" cy=\"112\" r=\"14\" fill=\"#141414\"/><circle cx=\"206\" cy=\"112\" r=\"6\" fill=\"#ffffff\"/><rect x=\"228\" y=\"92\" width=\"8\" height=\"7\" rx=\"2\" fill=\"#ffffff\"/></svg>", "pymes": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"62\" y=\"34\" width=\"70\" height=\"90\" fill=\"#17386e\"/><rect x=\"72\" y=\"44\" width=\"11\" height=\"11\" fill=\"#f0bd3f\"/><rect x=\"90\" y=\"44\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"108\" y=\"44\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"72\" y=\"63\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"90\" y=\"63\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"108\" y=\"63\" width=\"11\" height=\"11\" fill=\"#f0bd3f\"/><rect x=\"72\" y=\"82\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"90\" y=\"82\" width=\"11\" height=\"11\" fill=\"#f0bd3f\"/><rect x=\"108\" y=\"82\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"72\" y=\"101\" width=\"11\" height=\"11\" fill=\"#f0bd3f\"/><rect x=\"90\" y=\"101\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><rect x=\"108\" y=\"101\" width=\"11\" height=\"11\" fill=\"#cfe2f3\"/><path d=\"M132 124V84l24-16v16l24-16v16l24-16v56z\" fill=\"#2f78b8\"/><rect x=\"142\" y=\"98\" width=\"50\" height=\"9\" fill=\"#cfe2f3\"/><rect x=\"214\" y=\"98\" width=\"14\" height=\"26\" fill=\"#f0bd3f\"/><rect x=\"233\" y=\"84\" width=\"14\" height=\"40\" fill=\"#f0bd3f\"/><rect x=\"252\" y=\"66\" width=\"14\" height=\"58\" fill=\"#f0bd3f\"/></svg>", "emprende": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"40\" y=\"30\" width=\"70\" height=\"7\" fill=\"#17386e\"/><rect x=\"46\" y=\"14\" width=\"12\" height=\"16\" fill=\"#2f78b8\"/><rect x=\"64\" y=\"18\" width=\"16\" height=\"12\" fill=\"#f0bd3f\"/><rect x=\"88\" y=\"12\" width=\"12\" height=\"18\" fill=\"#ffffff\"/><path d=\"M143 48q-3-31 17-31t17 31q2 16-4 20h-26q-6-4-4-20z\" fill=\"#17386e\"/><circle cx=\"160\" cy=\"48\" r=\"13\" fill=\"#e2a98a\"/><path d=\"M146 45q2-15 15-15t13 13q-14 1-20-6-2 6-8 8z\" fill=\"#17386e\"/><rect x=\"156\" y=\"58\" width=\"8\" height=\"10\" fill=\"#e2a98a\"/><path d=\"M135 114v-30q0-20 20-20h10q20 0 20 20v30z\" fill=\"#f0bd3f\"/><rect x=\"60\" y=\"104\" width=\"200\" height=\"46\" fill=\"#17386e\"/><rect x=\"60\" y=\"104\" width=\"200\" height=\"6\" fill=\"#2f78b8\"/><path d=\"M186 104l6-28h44l-6 28z\" fill=\"#ffffff\"/><rect x=\"84\" y=\"80\" width=\"34\" height=\"24\" fill=\"#2f78b8\"/><path d=\"M101 80v24M84 90h34\" stroke=\"#f0bd3f\" stroke-width=\"4\"/></svg>", "quiero": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"40\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><path d=\"M30 124h50V96h50V72\" fill=\"none\"/><rect x=\"186\" y=\"104\" width=\"34\" height=\"20\" fill=\"#2f78b8\"/><rect x=\"220\" y=\"84\" width=\"34\" height=\"40\" fill=\"#2f78b8\"/><rect x=\"254\" y=\"60\" width=\"34\" height=\"64\" fill=\"#2f78b8\"/><path d=\"M182 88l34-22 30-6 26-30\" fill=\"none\" stroke=\"#f0bd3f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M262 28l16-5-1 17z\" fill=\"#f0bd3f\" stroke=\"#f0bd3f\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M103 50q-3-31 17-31t17 31q2 16-4 20h-26q-6-4-4-20z\" fill=\"#17386e\"/><circle cx=\"120\" cy=\"50\" r=\"13\" fill=\"#e2a98a\"/><path d=\"M106 47q2-15 15-15t13 13q-14 1-20-6-2 6-8 8z\" fill=\"#17386e\"/><rect x=\"116\" y=\"60\" width=\"8\" height=\"10\" fill=\"#e2a98a\"/><path d=\"M95 116v-30q0-20 20-20h10q20 0 20 20v30z\" fill=\"#f0bd3f\"/><path d=\"M95 114h50v36H95z\" fill=\"#f0bd3f\"/><path d=\"M44 108h26l-4 20H48z\" fill=\"#f0bd3f\"/><path d=\"M57 108V84M57 96q-14 0-14-13 14 0 14 13zM57 90q13 0 13-13-13 0-13 13z\" fill=\"#17386e\" stroke=\"#17386e\" stroke-width=\"2.500\"/></svg>", "dpf": "<svg class=\"\" viewBox=\"0 0 320 150\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"320\" height=\"150\" fill=\"#cfe2f3\"/><circle cx=\"268\" cy=\"34\" r=\"17\" fill=\"#f0bd3f\"/><rect y=\"124\" width=\"320\" height=\"26\" fill=\"#b4d0e8\"/><rect x=\"150\" y=\"50\" width=\"86\" height=\"74\" rx=\"9\" fill=\"#17386e\"/><circle cx=\"193\" cy=\"87\" r=\"21\" fill=\"#cfe2f3\"/><circle cx=\"193\" cy=\"87\" r=\"12\" fill=\"#17386e\"/><path d=\"M193 62v50M168 87h50\" stroke=\"#cfe2f3\" stroke-width=\"4\"/><circle cx=\"193\" cy=\"87\" r=\"5\" fill=\"#f0bd3f\"/><rect x=\"60\" y=\"115\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"60\" y=\"106\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"60\" y=\"97\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"115\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"106\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"97\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"88\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"79\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/><rect x=\"96\" y=\"70\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#f0bd3f\" stroke=\"#c9952a\"/></svg>"};
-$("#prods").innerHTML = Object.entries(P).map(([k,p])=>`<article>${ART[k]}<span class="mono">Crédito</span><h3>${p.n}</h3><p>${p.d}</p><div class="pk"><b>hasta ${money0(p.max)}</b><b>${p.pl} meses</b><b>${p.desde?"desde ":""}${p.t.toFixed(2).replace(".",",")}%</b></div><button data-go="${k}">Consultar con el asistente</button></article>`).join("")
- + `<article>${ART.dpf}<span class="mono">Inversión</span><h3>Depósito a Plazo Fijo</h3><p>Haz crecer tus ahorros a una tasa fija.</p><div class="pk"><b>desde $100</b><b>desde 31 días</b><b>hasta 6,50%</b></div><button data-go="dpf">Invertir desde el chat</button></article>`;
+$("#prods").innerHTML = Object.entries(P).map(([k,p])=>`<article>${ART[k]}<span class="mono">Crédito</span><h3>${p.n}</h3><p>${p.d}</p><div class="pk"><b>hasta ${money0(p.max)}</b><b>${p.pl} meses</b><b>${p.desde?"desde ":""}${p.t.toFixed(2).replace(".",",")}%</b></div><button data-go="${k}">Consultar con el asistente</button><a class="dt" href="#credito-${k}">Ver detalle y simular</a></article>`).join("")
+ + `<article>${ART.dpf}<span class="mono">Inversión</span><h3>Depósito a Plazo Fijo</h3><p>Haz crecer tus ahorros a una tasa fija.</p><div class="pk"><b>desde $100</b><b>desde 31 días</b><b>hasta 6,50%</b></div><button data-go="dpf">Invertir desde el chat</button><a class="dt" href="#inversiones">Ver detalle y simular</a></article>`;
 document.querySelectorAll("#prods [data-go]").forEach(b=>b.onclick=()=>openChat(b.dataset.go));
 setTimeout(()=>{ if(!document.body.classList.contains("open")) $("#teaser").hidden=false; },1400);
+route(true);
 </script>
 </body>
 </html>
